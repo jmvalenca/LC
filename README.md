@@ -31,4 +31,8 @@ Os notebooks [marimo](https://marimo.io) estão organizados por capítulo:
 - `CHC_multiplicacao.xlsx` — tabela de apoio ao exemplo da multiplicação
 
 ### `cap5/` — Capítulo 5: Sistemas Híbridos
-Ainda sem notebooks.
+- `cap5_discretizacao.py` — discretização das transições contínuas (formas 1–4)
+- `cap5_termostato.py` — o autómato híbrido *Termostato*: FOTS, BMC, invariantes e Zenão
+- `cap5_contador.py` — o autómato híbrido *Contador*
+- `cap5_bouncing_ball.py` — trajetórias de Zenão: a *bouncing ball* (correções com $\rho$ e $\lambda$)
+- `cap5_composicao.py` — composição de autómatos híbridos: *Termostato* ⊗ *Contador*
