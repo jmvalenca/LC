@@ -1,0 +1,178 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "e1b187ffdc5e78c9625c7038b7503be3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"capitulo-3-2a-parte-safety-fots-estados-acessiveis-estados-proibidos-e-limites-superiores-indutivos\">Cap\u00edtulo 3 (2\u00aa parte) \u2014 <em>Safety</em> FOTS: estados acess\u00edveis, estados proibidos e limites superiores indutivos</h1>\n<span class=\"paragraph\">Este notebook acompanha as sec\u00e7\u00f5es <em>\"Safety First Order Transition Systems (SFOTS)\"</em> e\n<em>\"Limites superiores indutivos\"</em>.</span>\n<span class=\"paragraph\">Um SFOTS \u00e9 <marimo-tex class=\"arithmatex\">||(\\Sigma_{T,X}\\equiv\\langle I, T, E\\rangle||)</marimo-tex>: estados iniciais <marimo-tex class=\"arithmatex\">||(I||)</marimo-tex>, transi\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex> e\nestados de erro <marimo-tex class=\"arithmatex\">||(E||)</marimo-tex>. As sequ\u00eancias</span>\n<marimo-tex class=\"arithmatex\">||[\n\\left\\{\\begin{array}{l}R_0(x)\\equiv I(x)\\\\ R_k(x)\\equiv\\exists y\\cdot R_{k-1}(y)\\land T(y,x)\\end{array}\\right.\n\\qquad\n\\left\\{\\begin{array}{l}U_0(x)\\equiv E(x)\\\\ U_m(x)\\equiv\\exists y\\cdot U_{m-1}(y)\\land T^{-1}(y,x)\\end{array}\\right.\n||]</marimo-tex><span class=\"paragraph\">descrevem os estados acess\u00edveis em exatamente <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> passos e os estados proibidos em exatamente <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex>\npassos; <marimo-tex class=\"arithmatex\">||(R\\leftrightarrow\\bigvee_k R_k||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(U\\leftrightarrow\\bigvee_m U_m||)</marimo-tex>.\nO sistema \u00e9 <strong>seguro</strong> sse <marimo-tex class=\"arithmatex\">||(R_k\\land U_m||)</marimo-tex> \u00e9 <code>unsat</code> para todos os <marimo-tex class=\"arithmatex\">||(k,m\\ge 0||)</marimo-tex>.</span>\n<span class=\"paragraph\">Os quantificadores existenciais s\u00e3o eliminados com as t\u00e1ticas <code>qe2</code>/<code>qe</code> do Z3 (em LIA a elimina\u00e7\u00e3o de\nquantificadores \u00e9 sempre poss\u00edvel, mas a f\u00f3rmula pode crescer muito).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "10dfaeaed21115ce88591161de3a56d8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "bd1f8e0be55ce96641e3f85bb0818d65",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "7f4d79053db136992f3c7d6868200add",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"exemplo-e-como-sfots\">Exemplo (E) como SFOTS</h2>\n<div class=\"language-teratermmacro codehilite\"><pre><span></span><code><span class=\"nv\">assert</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span><span class=\"w\"> </span><span class=\"nv\">and</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span>\n<span class=\"mi\">0</span>:<span class=\"w\"> </span><span class=\"k\">while</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">!=</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"ss\">)</span>:\n<span class=\"w\">      </span><span class=\"k\">if</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"k\">then</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"w\"> </span><span class=\"nv\">b</span>\n<span class=\"w\">      </span><span class=\"nv\">elif</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">&lt;</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"k\">then</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"w\"> </span><span class=\"nv\">a</span>\n<span class=\"mi\">1</span>:<span class=\"w\"> </span><span class=\"nv\">stop</span>\n</code></pre></div>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(I\\equiv(a&gt;0)\\land(b&gt;0)\\land(c=0)||)</marimo-tex> e</span>\n<marimo-tex class=\"arithmatex\">||[\nT\\equiv\\left\\{\\begin{array}{l}\n(a=b)\\land(c=0)\\land(a'=a)\\land(b'=b)\\land(c'=1)\\;\\lor\\\\\n(a&gt;b)\\land(c=0)\\land(a'+b=a)\\land(b'=b)\\land(c'=0)\\;\\lor\\\\\n(a&lt;b)\\land(c=0)\\land(b'+a=b)\\land(a'=a)\\land(c'=0)\\;\\lor\\\\\n(c=1)\\land(c'=1)\\land(a'=a)\\land(b'=b)\n\\end{array}\\right.\n||]</marimo-tex><span class=\"paragraph\">Escolha o predicado de erro:</span>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||(E_1\\equiv(a\\le 0)\\lor(b\\le 0)||)</marimo-tex> \u2014 a nega\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\tau\\equiv(a&gt;0)\\land(b&gt;0)||)</marimo-tex> (seguro);</li>\n<li><marimo-tex class=\"arithmatex\">||(E_2\\equiv(c=1)\\land(a\\neq b)||)</marimo-tex> \u2014 o programa termina com <marimo-tex class=\"arithmatex\">||(a\\neq b||)</marimo-tex> (seguro);</li>\n<li><marimo-tex class=\"arithmatex\">||(E_3\\equiv(c=1)\\land(a&gt;2)||)</marimo-tex> \u2014 termina com <marimo-tex class=\"arithmatex\">||(\\mathrm{mdc}&gt;2||)</marimo-tex> (inseguro: por exemplo <marimo-tex class=\"arithmatex\">||(a=b=3||)</marimo-tex>).</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "8b5ee3af1c821ca57779b35a8936754e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='PKri-0' random-id='03fde710-6bcd-62c3-51cb-da2a76dbd79d'><marimo-radio data-initial-value='&quot;E1: a \u2264 0 \u2228 b \u2264 0&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003epredicado de erro&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;E1: a \u2264 0 \u2228 b \u2264 0&quot;,&quot;E2: c = 1 \u2227 a \u2260 b&quot;,&quot;E3: c = 1 \u2227 a &#92;u003e 2&quot;&#93;' data-inline='false' data-disabled='false'></marimo-radio></marimo-ui-element><marimo-ui-element object-id='PKri-1' random-id='c217474b-38ac-ff1b-f96f-48395eb4c2d9'><marimo-slider data-initial-value='4' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eK (passos m\u00e1ximos)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='6' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "e321f43fbbab861da8431c64c0eb80cf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "91bb2024410ab089c802a36fee92b37b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"estados-acessiveis\">Estados acess\u00edveis</h3>\n<table>\n<thead>\n<tr>\n<th>R</th>\n<th>f\u00f3rmula</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(R_{0}||)</marimo-tex></td>\n<td><code>And(Not(a &lt;= 0), Not(b &lt;= 0), c == 0)</code></td>\n</tr>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(R_{1}||)</marimo-tex></td>\n<td><code>And(Or(c == 0, c == 1), Or(c == 0, a == b), Or(Not(a &lt;= 0), c == 1), Or(c == 0, Not(a &lt;= 0)), Or(Not(b + a &lt;= 0), a &lt;= 0, c == 1), Or(Not(b &lt;= 0), c == 1))</code></td>\n</tr>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(R_{2}||)</marimo-tex></td>\n<td><code>And(Or(c == 0, c == 1), Or(Not(c == 1), a == b, c == 0), Or(Not(a &lt;= 0), Not(c == 0), c == 1), Or(Not(b &lt;= 0), Not(c == 0), c == 1), Or(Not(b &lt;= 0), Not(c == 1), c == 0))</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Uni\u00e3o estabiliza em k = 2: <marimo-tex class=\"arithmatex\">||(R \\leftrightarrow R_0\\lor\\dots\\lor R_{1}||)</marimo-tex> (calculado exatamente).</span>\n<h3 id=\"estados-proibidos\">Estados proibidos</h3>\n<table>\n<thead>\n<tr>\n<th>U</th>\n<th>f\u00f3rmula</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(U_{0}||)</marimo-tex></td>\n<td><code>Or(a &lt;= 0, b &lt;= 0)</code></td>\n</tr>\n<tr>\n<td><marimo-tex class=\"arithmatex\">||(U_{1}||)</marimo-tex></td>\n<td><code>And(Or(c == 0, c == 1), Or(a &lt;= 0, c == 1, Not(a &lt;= b), b &lt;= a, a == b), Or(a &lt;= 0, b &lt;= a, c == 0), Or(c == 0, a &lt;= 0, Not(a &lt;= b)), Or(c == 0, a &lt;= 0, b &lt;= 0, And(Not(c == 0), Not(a &lt;= 0), a &lt;= b)), Or(b &lt;= 0, c == 1, a &lt;= b, Not(b &lt;= a), a == b), Or(b &lt;= 0, c == 1, Not(a &lt;= b), Not(b &lt;= a)))</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Uni\u00e3o estabiliza em m = 1.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "3c6f5c2225224b0b9cfada597f2c1177",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"r_kland-u_m-e-unsat-unsat\"><marimo-tex class=\"arithmatex\">||(R_k\\land U_m||)</marimo-tex> \u00e9 <code>unsat</code>?  (\u2705 = unsat)</h3>\n<table>\n<thead>\n<tr>\n<th>k  m</th>\n<th>0</th>\n<th>1</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>\u2705</td>\n<td>\u2705</td>\n</tr>\n<tr>\n<td>1</td>\n<td>\u2705</td>\n<td>\u2705</td>\n</tr>\n<tr>\n<td>2</td>\n<td>\u2705</td>\n<td>\u2705</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Nenhum estado acess\u00edvel \u00e9 proibido (at\u00e9 aos limites).</strong> Como <marimo-tex class=\"arithmatex\">||(R||)</marimo-tex> foi calculado exatamente e \u00e9 fechado para <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex>, basta <marimo-tex class=\"arithmatex\">||(R\\land U_0||)</marimo-tex> ser <code>unsat</code>: a seguran\u00e7a est\u00e1 <strong>provada</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "0fdaf7d1420781fe52cdc56c8f387af8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Quando uma das uni\u00f5es estabiliza (por exemplo <marimo-tex class=\"arithmatex\">||(R \\leftrightarrow R_0\\lor R_1||)</marimo-tex>), o conjunto <marimo-tex class=\"arithmatex\">||(R||)</marimo-tex> fica\ncalculado <strong>exatamente</strong>. Como <marimo-tex class=\"arithmatex\">||(R||)</marimo-tex> \u00e9 fechado para <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex>, um estado acess\u00edvel e proibido levaria a um\nestado acess\u00edvel em <marimo-tex class=\"arithmatex\">||(E||)</marimo-tex>; logo basta verificar que <marimo-tex class=\"arithmatex\">||(R\\land E||)</marimo-tex> \u00e9 <code>unsat</code>. O caso de <marimo-tex class=\"arithmatex\">||(U||)</marimo-tex> \u00e9 dual\n(<marimo-tex class=\"arithmatex\">||(I\\land U||)</marimo-tex> <code>unsat</code>).</span>\n<h2 id=\"limites-superiores-indutivos\">Limites superiores indutivos</h2>\n<span class=\"paragraph\">Em geral <marimo-tex class=\"arithmatex\">||(R||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(U||)</marimo-tex> n\u00e3o s\u00e3o comput\u00e1veis. Procuram-se predicados <marimo-tex class=\"arithmatex\">||(\\overline R||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\overline U||)</marimo-tex> tais que</span>\n<ol>\n<li><marimo-tex class=\"arithmatex\">||(I\\to\\overline R||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\;\\overline R(x)\\land T(x,y)\\to\\overline R(y)||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(\\overline R||)</marimo-tex> indutivo para <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex>);</li>\n<li><marimo-tex class=\"arithmatex\">||(E\\to\\overline U||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\;\\overline U(x)\\land T^{-1}(x,y)\\to\\overline U(y)||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(\\overline U||)</marimo-tex> indutivo para <marimo-tex class=\"arithmatex\">||(T^{-1}||)</marimo-tex>);</li>\n<li><marimo-tex class=\"arithmatex\">||(\\overline R\\land\\overline U||)</marimo-tex> \u00e9 <code>unsat</code>.</li>\n</ol>\n<span class=\"paragraph\">Ent\u00e3o <marimo-tex class=\"arithmatex\">||(R_k\\subseteq\\overline R||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(U_m\\subseteq\\overline U||)</marimo-tex> para todos os <marimo-tex class=\"arithmatex\">||(k,m||)</marimo-tex>, e o SFOTS \u00e9 seguro.\nExperimente candidatos (sintaxe Python/Z3 sobre <code>a</code>, <code>b</code>, <code>c</code>):</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "441bf0044d141561f9acf5af65e9aabf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='Kclp-0' random-id='44420da9-c38e-4174-adcc-c74e9e8ca86e'><marimo-text data-initial-value='&quot;And(a &#92;u003e 0, b &#92;u003e 0)&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eR\u0304&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-kind='&quot;text&quot;' data-full-width='true' data-disabled='false' data-debounce='true'></marimo-text></marimo-ui-element><marimo-ui-element object-id='Kclp-1' random-id='9794a22a-dfad-0f4c-3e11-fd3c609dd168'><marimo-text data-initial-value='&quot;Or(a &#92;u003c= 0, b &#92;u003c= 0)&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003e\u016a&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-kind='&quot;text&quot;' data-full-width='true' data-disabled='false' data-debounce='true'></marimo-text></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "bf590789efe58e93987321ab03299e20",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>verifica-se?</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>I \u2192 R\u0304</td>\n<td>\u2705</td>\n</tr>\n<tr>\n<td>R\u0304 indutivo para T</td>\n<td>\u2705</td>\n</tr>\n<tr>\n<td>E \u2192 \u016a</td>\n<td>\u2705</td>\n</tr>\n<tr>\n<td>\u016a indutivo para T\u207b\u00b9</td>\n<td>\u2705</td>\n</tr>\n<tr>\n<td>R\u0304 \u2227 \u016a unsat</td>\n<td>\u2705</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Os limites provam que o SFOTS \u00e9 seguro.</strong></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "b137b2c5878e6a19f610a01ab614399b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Sugest\u00f5es para experimentar:</span>\n<ul>\n<li>com <marimo-tex class=\"arithmatex\">||(E_1||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(\\overline R\\equiv(a&gt;0)\\land(b&gt;0)||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\overline U\\equiv(a\\le0)\\lor(b\\le0)||)</marimo-tex> funcionam;</li>\n<li>com <marimo-tex class=\"arithmatex\">||(E_2||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(\\overline R\\equiv(a&gt;0)\\land(b&gt;0)\\land((c=1)\\to(a=b))||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\overline U\\equiv E_2||)</marimo-tex>\u2026 \u00e9 <marimo-tex class=\"arithmatex\">||(\\overline U||)</marimo-tex> indutivo para <marimo-tex class=\"arithmatex\">||(T^{-1}||)</marimo-tex>?\n  Experimente tamb\u00e9m <marimo-tex class=\"arithmatex\">||(\\overline U \\equiv \\neg\\overline R||)</marimo-tex>;</li>\n<li>com <marimo-tex class=\"arithmatex\">||(E_3||)</marimo-tex> nenhum par de limites pode funcionar, porque o sistema \u00e9 inseguro.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

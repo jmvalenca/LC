@@ -1,0 +1,152 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "05f954b42321ff5c4a5616412eda538a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"capitulo-3-2a-parte-look-aheads-propriedades-de-animacao-liveness\">Cap\u00edtulo 3 (2\u00aa parte) \u2014 <em>look aheads</em>: propriedades de anima\u00e7\u00e3o (<em>liveness</em>)</h1>\n<span class=\"paragraph\">Este notebook acompanha a sec\u00e7\u00e3o <em>\"Look aheads: propriedades de anima\u00e7\u00e3o (liveness)\"</em> e o resumo final.</span>\n<div class=\"language-carbon codehilite\"><pre><span></span><code><span class=\"nx\">assert</span><span class=\"w\"> </span><span class=\"k\">type</span><span class=\"p\">(</span><span class=\"nx\">z</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"nx\">int</span><span class=\"w\"> </span><span class=\"k\">and</span><span class=\"w\"> </span><span class=\"nx\">z</span><span class=\"w\"> </span><span class=\"p\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span>\n<span class=\"mi\">0</span><span class=\"w\"> </span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"k\">while</span><span class=\"w\"> </span><span class=\"nx\">z</span><span class=\"w\"> </span><span class=\"p\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span>\n<span class=\"w\">        </span><span class=\"nx\">z</span><span class=\"w\"> </span><span class=\"p\">=</span><span class=\"w\"> </span><span class=\"nx\">z</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"w\"> </span><span class=\"mi\">1</span>\n<span class=\"mi\">1</span><span class=\"w\"> </span><span class=\"p\">:</span><span class=\"w\"> </span><span class=\"nx\">assert</span><span class=\"w\"> </span><span class=\"nx\">z</span><span class=\"w\"> </span><span class=\"o\">==</span><span class=\"w\"> </span><span class=\"mi\">0</span>\n</code></pre></div>\n<span class=\"paragraph\">Quer-se provar <marimo-tex class=\"arithmatex\">||(\\Sigma\\models F\\,P||)</marimo-tex> com <marimo-tex class=\"arithmatex\">||(P\\equiv(c=1)\\land(z=0)||)</marimo-tex> (o programa termina corretamente).\nA indu\u00e7\u00e3o s\u00f3 se aplica a propriedades da forma <marimo-tex class=\"arithmatex\">||(G\\,\\varphi||)</marimo-tex>; por isso procura-se um <em>look ahead</em>\n<marimo-tex class=\"arithmatex\">||(P^\\ast||)</marimo-tex> tal que <marimo-tex class=\"arithmatex\">||(\\Sigma\\models G\\,P^\\ast||)</marimo-tex> implique <marimo-tex class=\"arithmatex\">||(\\Sigma\\models F\\,P||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Metodologia.</strong></span>\n<ol>\n<li><marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> \u00e9 um conjunto de <strong>estados de paragem</strong>: <marimo-tex class=\"arithmatex\">||(P\\land T\\land\\neg P'||)</marimo-tex> \u00e9 <code>unsat</code>.</li>\n<li>Escolhe-se <marimo-tex class=\"arithmatex\">||(P^\\ast(X_0,\\dots,X_k)||)</marimo-tex> que \"olha\" <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> transi\u00e7\u00f5es \u00e0 frente e tal que\n   <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast\\Rightarrow F\\,P||)</marimo-tex> \u2014 esta implica\u00e7\u00e3o usa propriedades da teoria (aqui: a ordem\n   <marimo-tex class=\"arithmatex\">||(&lt;||)</marimo-tex> em <marimo-tex class=\"arithmatex\">||(\\mathbb{N}||)</marimo-tex> \u00e9 bem fundada) e <strong>n\u00e3o</strong> \u00e9 verificada pelo SMT.</li>\n<li>Prova-se <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast||)</marimo-tex> por indu\u00e7\u00e3o:<ul>\n<li>base: <marimo-tex class=\"arithmatex\">||(I(X_0)\\land\\bigwedge_{i&lt;k}T(X_i,X_{i+1})\\land\\neg P^\\ast(X_0,\\dots,X_k)||)</marimo-tex> \u00e9 <code>unsat</code>;</li>\n<li>passo: <marimo-tex class=\"arithmatex\">||(P^\\ast(X_0,\\dots,X_k)\\land\\bigwedge_{i\\le k}T(X_i,X_{i+1})\\land\\neg P^\\ast(X_1,\\dots,X_{k+1})||)</marimo-tex> \u00e9 <code>unsat</code>.</li>\n</ul>\n</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "de861191e13260fd5ee42a22df1b6cc0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "02a7fb3c51d22adbbde828bc9570cb05",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"o-fots\">O FOTS</h2>\n<span class=\"paragraph\">Estado <marimo-tex class=\"arithmatex\">||((c,z)||)</marimo-tex> com <marimo-tex class=\"arithmatex\">||(c\\in\\{0,1\\}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(z\\in\\mathbb{Z}||)</marimo-tex> (l\u00f3gica <code>QF_LIA</code>); <marimo-tex class=\"arithmatex\">||(I\\equiv(c=0)\\land(z&gt;0)||)</marimo-tex> e</span>\n<marimo-tex class=\"arithmatex\">||[\nT\\equiv\\left\\{\\begin{array}{l}\n(c=0)\\land(z&gt;0)\\land(c'=0)\\land(z'=z-1)\\;\\lor\\\\\n(c=0)\\land(z=0)\\land(c'=1)\\land(z'=z)\\;\\lor\\\\\n(c=1)\\land(c'=c)\\land(z'=z)\n\\end{array}\\right.\n||]</marimo-tex><span class=\"paragraph\">O <em>look ahead</em> com <marimo-tex class=\"arithmatex\">||(k=1||)</marimo-tex> \u00e9</span>\n<marimo-tex class=\"arithmatex\">||[P^\\ast(c,z,c',z')\\equiv(z&gt;0)\\land(z'&lt;z)\\;\\lor\\;(z=0)\\land(z'=z)||]</marimo-tex><span class=\"paragraph\">Como os inteiros positivos s\u00e3o bem fundados, <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast\\to F(z=0)||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "66df90a1a965faf4430241e79009191f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "74513142330e8b86a976cbd1b14cb2c1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"1-p-e-um-conjunto-de-estados-de-paragem\">1. <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> \u00e9 um conjunto de estados de paragem?</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(P\\land T\\land\\neg P'||)</marimo-tex> \u00e9 <code>unsat</code>: \u2705</span>\n<h3 id=\"2-inducao-para-gpast-predicado-binario-k1\">2. Indu\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast||)</marimo-tex> (predicado bin\u00e1rio, <marimo-tex class=\"arithmatex\">||(k=1||)</marimo-tex>)</h3>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Ambas as condi\u00e7\u00f5es s\u00e3o <code>unsat</code>; logo <marimo-tex class=\"arithmatex\">||(\\Sigma\\models G\\,P^\\ast||)</marimo-tex> e, pela boa funda\u00e7\u00e3o,\n<marimo-tex class=\"arithmatex\">||(\\Sigma\\models F(z=0)||)</marimo-tex>. Juntando o passo 1 (quando <marimo-tex class=\"arithmatex\">||(z=0||)</marimo-tex> o programa transita para\n<marimo-tex class=\"arithmatex\">||(c=1||)</marimo-tex> e fica em <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>), conclui-se <marimo-tex class=\"arithmatex\">||(\\Sigma\\models F\\,P||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "6e8aaff62fbaaae172bfc725f55e9576",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"outros-candidatos-a-look-ahead\">Outros candidatos a <em>look ahead</em></h2>\n<span class=\"paragraph\">O predicado <marimo-tex class=\"arithmatex\">||(P^\\ast||)</marimo-tex> tem de ser escolhido com cuidado. Experimente outros candidatos para o\nmesmo FOTS e veja que condi\u00e7\u00e3o falha (sintaxe Z3 sobre <code>c0, z0, c1, z1, \u2026</code>).</span>\n<ul>\n<li><code>z1 &lt; z0</code> \u2014 falha no passo: no estado final <marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> deixa de decrescer;</li>\n<li><code>z1 &lt;= z0</code> \u2014 a indu\u00e7\u00e3o resulta, mas <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast||)</marimo-tex> <strong>n\u00e3o</strong> implica <marimo-tex class=\"arithmatex\">||(F(z=0)||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> pode ficar\n  parado): o passo 2 da metodologia n\u00e3o \u00e9 verificado pelo SMT, tem de ser justificado \u00e0 parte;</li>\n<li><code>Or(z1 &lt; z0, z1 == 0)</code> \u2014 a indu\u00e7\u00e3o resulta; porque \u00e9 que aqui <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast||)</marimo-tex> ainda implica <marimo-tex class=\"arithmatex\">||(F(z=0)||)</marimo-tex>?</li>\n<li><code>And(z0 &gt;= 0, Or(And(z0 &gt; 0, z1 &lt; z0), And(z0 == 0, z1 == z0)))</code> \u2014 com o limite inferior expl\u00edcito.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "8fa7833369f95a93b3bec698164f1e6b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='SFPL-0' random-id='1e7f047e-3de9-882b-76d0-7b549012dc43'><marimo-text data-initial-value='&quot;Or(And(z0 &#92;u003e 0, z1 &#92;u003c z0), And(z0 == 0, z1 == z0))&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eP*(c0,z0,c1,z1)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-kind='&quot;text&quot;' data-full-width='true' data-disabled='false' data-debounce='true'></marimo-text></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "186b81cd52c78a84d7ebbd0ced1bbe0b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "06e73f1f0d687942ae383549c63625ab",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"look-ahead-com-k2-o-programa-do-exemplo-c\"><em>Look ahead</em> com <marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex>: o programa do Exemplo (C)</h2>\n<span class=\"paragraph\">No Exemplo (C) o ciclo usa dois locais (<code>0: while</code>, <code>1: z = z - 1</code>), por isso <marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> s\u00f3 decresce de\n<strong>dois em dois</strong> passos. O predicado bin\u00e1rio anterior falha (na transi\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(0\\to1||)</marimo-tex> o <marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> n\u00e3o\nmuda), mas um <em>look ahead</em> de dois passos resulta:</span>\n<marimo-tex class=\"arithmatex\">||[\nP^\\ast(X_0,X_1,X_2)\\equiv(z_0&gt;0)\\land(z_2&lt;z_0)\\;\\lor\\;(z_0=0)\\land(z_2=z_0)\n||]</marimo-tex><span class=\"paragraph\">com <marimo-tex class=\"arithmatex\">||(I\\equiv(c=0)\\land(z\\ge0)||)</marimo-tex> e a transi\u00e7\u00e3o do Exemplo (C). A conclus\u00e3o \u00e9 <marimo-tex class=\"arithmatex\">||(F(c=2)||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "489b63b87b026bd326eaa05fdffcf871",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong><marimo-tex class=\"arithmatex\">||(k=1||)</marimo-tex></strong> (predicado bin\u00e1rio):</span>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u274c</td>\n<td>(z=1, c=0) \u2192 (z=1, c=1)</td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u274c</td>\n<td>(z=2, c=1) \u2192 (z=1, c=0) \u2192 (z=1, c=1)</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong><marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex></strong> (predicado tern\u00e1rio):</span>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

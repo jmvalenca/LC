@@ -1,0 +1,243 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "d764b1ae8d4e2a71a19c1ab5ceade16c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"capitulo-3-2a-parte-fots-btl-e-bounded-model-checking\">Cap\u00edtulo 3 (2\u00aa parte) \u2014 FOTS, BTL e <em>Bounded Model Checking</em></h1>\n<span class=\"paragraph\">Este notebook acompanha as sec\u00e7\u00f5es <em>\"Sistemas de Transi\u00e7\u00e3o de 1\u00aa Ordem\"</em>, <em>\"BTL (de novo)\"</em>,\n<em>\"Bounded Model Checking\"</em> e os <strong>Exemplos (C)</strong> e <strong>(D)</strong>.</span>\n<span class=\"paragraph\">Um FOTS \u00e9 um tuplo <marimo-tex class=\"arithmatex\">||(\\langle T, X, \\mathsf{init}, \\mathsf{trans}\\rangle||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex> \u00e9 a teoria SMT de base,\n<marimo-tex class=\"arithmatex\">||(X||)</marimo-tex> o vetor de vari\u00e1veis de estado, <marimo-tex class=\"arithmatex\">||(\\mathsf{init}(X)||)</marimo-tex> o predicado dos estados iniciais e\n<marimo-tex class=\"arithmatex\">||(\\mathsf{trans}(X,X')||)</marimo-tex> a rela\u00e7\u00e3o de transi\u00e7\u00e3o.</span>\n<span class=\"paragraph\">Na implementa\u00e7\u00e3o um estado \u00e9 um dicion\u00e1rio <code>{nome: vari\u00e1vel z3}</code>; cada c\u00f3pia\n<marimo-tex class=\"arithmatex\">||(\\alpha_i||)</marimo-tex> das vari\u00e1veis <marimo-tex class=\"arithmatex\">||(X||)</marimo-tex> \u00e9 criada por <code>fots.estado(i)</code>. Os predicados\n<code>init</code>, <code>trans</code> e as proposi\u00e7\u00f5es at\u00f3micas da BTL s\u00e3o fun\u00e7\u00f5es Python sobre esses dicion\u00e1rios.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "0d25ea451d7d3d362a44261add3c1dcb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "f1c34e067b83b4ebe0aeeb5f725a0e2d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"exemplo-c\">Exemplo (C)</h2>\n<div class=\"language-teratermmacro codehilite\"><pre><span></span><code><span class=\"nv\">assert</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">z</span><span class=\"w\"> </span><span class=\"o\">&gt;=</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span>\n<span class=\"mi\">0</span>:<span class=\"w\"> </span><span class=\"k\">while</span><span class=\"w\"> </span><span class=\"nv\">z</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span>:\n<span class=\"mi\">1</span>:<span class=\"w\">     </span><span class=\"nv\">z</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"nv\">z</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"w\"> </span><span class=\"mi\">1</span>\n<span class=\"mi\">2</span>:<span class=\"w\"> </span><span class=\"nv\">stop</span>\n</code></pre></div>\n<span class=\"paragraph\">Teoria LIA; vari\u00e1veis <marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> e o <em>program counter</em> <marimo-tex class=\"arithmatex\">||(c||)</marimo-tex>, ambas <code>Int</code>.</span>\n<marimo-tex class=\"arithmatex\">||[\\mathsf{init}(z,c)\\equiv(c=0)\\land(z\\ge 0)||]</marimo-tex><marimo-tex class=\"arithmatex\">||[\n\\mathsf{trans}(z,c,z',c')\\equiv\n\\left\\{\\begin{array}{l}\n(c=0)\\land(z=0)\\land(c'=2)\\land(z'=z)\\;\\lor\\\\\n(c=0)\\land(z&gt;0)\\land(c'=1)\\land(z'=z)\\;\\lor\\\\\n(c=1)\\land(z&gt;0)\\land(c'=0)\\land(z'=z-1)\\;\\lor\\\\\n(c=2)\\land(c'=2)\\land(z'=z)\n\\end{array}\\right.\n||]</marimo-tex></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "00e0e28528b63c5494d5c7ab9363df30",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "474f3d0ec32034a02afe891c65aba553",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"simulacao-simbolica\">Simula\u00e7\u00e3o simb\u00f3lica</h3>\n<span class=\"paragraph\">Um tra\u00e7o de <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> estados \u00e9 uma solu\u00e7\u00e3o de\n<marimo-tex class=\"arithmatex\">||(\\mathsf{init}(\\alpha_0)\\land\\bigwedge_{i&lt;n-1}\\mathsf{trans}(\\alpha_i,\\alpha_{i+1})||)</marimo-tex>.\nFixando o valor inicial de <marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> o solver \"executa\" o programa.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "98ba466f08e08f1aaa99645a92c857d8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='Xref-0' random-id='c2a4a1f2-9ddf-9305-22c0-f8a26b108e8e'><marimo-slider data-initial-value='3' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ez inicial&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='0' data-stop='6' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='Xref-1' random-id='a61f4809-3241-bbb3-754a-7bea3de471e5'><marimo-slider data-initial-value='10' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en (estados)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='2' data-stop='16' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "241a6fa8e06e10e326b3ce786ec5f571",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>i</th>\n<th>z</th>\n<th>c</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>3</td>\n<td>0</td>\n</tr>\n<tr>\n<td>1</td>\n<td>3</td>\n<td>1</td>\n</tr>\n<tr>\n<td>2</td>\n<td>2</td>\n<td>0</td>\n</tr>\n<tr>\n<td>3</td>\n<td>2</td>\n<td>1</td>\n</tr>\n<tr>\n<td>4</td>\n<td>1</td>\n<td>0</td>\n</tr>\n<tr>\n<td>5</td>\n<td>1</td>\n<td>1</td>\n</tr>\n<tr>\n<td>6</td>\n<td>0</td>\n<td>0</td>\n</tr>\n<tr>\n<td>7</td>\n<td>0</td>\n<td>2</td>\n</tr>\n<tr>\n<td>8</td>\n<td>0</td>\n<td>2</td>\n</tr>\n<tr>\n<td>9</td>\n<td>0</td>\n<td>2</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "3587b94b7d0f144cf5a1ecb69e9124f2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"btl-sobre-fots-e-codificacao-em-smt\">BTL sobre FOTS e codifica\u00e7\u00e3o em SMT</h2>\n<span class=\"paragraph\">As proposi\u00e7\u00f5es at\u00f3micas s\u00e3o predicados da teoria <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex>. Um tra\u00e7o limitado da classe <marimo-tex class=\"arithmatex\">||((n,k)||)</marimo-tex> \u00e9\n<marimo-tex class=\"arithmatex\">||(\\alpha\\equiv(\\alpha_0,\\dots,\\alpha_{n-1})||)</marimo-tex> com a transi\u00e7\u00e3o de fecho <marimo-tex class=\"arithmatex\">||(\\alpha_{n-1}\\to\\alpha_k||)</marimo-tex>.\nOs estados visitados a partir da posi\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> s\u00e3o <marimo-tex class=\"arithmatex\">||(i, i+1,\\dots,n-1||)</marimo-tex> e depois\n<marimo-tex class=\"arithmatex\">||(k,\\dots,i-1||)</marimo-tex> (se <marimo-tex class=\"arithmatex\">||(i&gt;k||)</marimo-tex>): no m\u00e1ximo <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> posi\u00e7\u00f5es distintas. A codifica\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||([\\![\\phi]\\!]_i||)</marimo-tex> de\n\"<marimo-tex class=\"arithmatex\">||(\\alpha^{(i)}\\models\\phi||)</marimo-tex>\" segue diretamente a sem\u00e2ntica do texto:</span>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||([\\![p]\\!]_i \\equiv p(\\alpha_i)||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\;[\\![X\\phi]\\!]_i\\equiv[\\![\\phi]\\!]_{\\mathsf{next}(i)}||)</marimo-tex>;</li>\n<li><marimo-tex class=\"arithmatex\">||([\\![\\phi\\,U\\,\\varphi]\\!]_i \\equiv \\bigvee_{j}\\big([\\![\\varphi]\\!]_{p_j}\\land\\bigwedge_{l&lt;j}[\\![\\phi]\\!]_{p_l}\\big)||)</marimo-tex>,\n  em que <marimo-tex class=\"arithmatex\">||(p_0=i,p_1,\\dots||)</marimo-tex> s\u00e3o as posi\u00e7\u00f5es visitadas a partir de <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex>;</li>\n<li><marimo-tex class=\"arithmatex\">||([\\![F\\phi]\\!]_i\\equiv\\bigvee_j[\\![\\phi]\\!]_{p_j}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\;[\\![G\\phi]\\!]_i\\equiv\\bigwedge_j[\\![\\phi]\\!]_{p_j}||)</marimo-tex>.</li>\n</ul>\n<span class=\"paragraph\">As f\u00f3rmulas s\u00e3o tuplos: <code>(\"p\", f)</code> com <code>f</code> uma fun\u00e7\u00e3o do estado, <code>(\"not\",\u03c6)</code>, <code>(\"imp\",\u03c6,\u03c8)</code>,\n<code>(\"and\",\u03c6,\u03c8)</code>, <code>(\"or\",\u03c6,\u03c8)</code>, <code>(\"X\",\u03c6)</code>, <code>(\"U\",\u03c6,\u03c8)</code>, <code>(\"F\",\u03c6)</code>, <code>(\"G\",\u03c6)</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "1b9df62dc50650d70ba14e4df2227a5d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "5986b7f1a5f97d8afc4037a8b60a1ec1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"bounded-model-checking\"><em>Bounded Model Checking</em></h2>\n<marimo-tex class=\"arithmatex\">||[\n\\alpha\\in\\Sigma_{(n,k)}\\equiv \\mathsf{init}(\\alpha_0)\\land\\bigwedge_{i=1}^{n-1}\\mathsf{trans}(\\alpha_{i-1},\\alpha_i)\\land\\mathsf{trans}(\\alpha_{n-1},\\alpha_k)\n\\qquad\n\\Phi\\equiv(\\alpha\\in\\Sigma_{(n,k)})\\land\\neg(\\alpha\\models\\phi)\n||]</marimo-tex><ul>\n<li><code>unsat</code> \u2014 <marimo-tex class=\"arithmatex\">||(\\Sigma_{(n,k)}\\models\\phi||)</marimo-tex>: nenhum tra\u00e7o da classe <marimo-tex class=\"arithmatex\">||((n,k)||)</marimo-tex> viola <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex>;</li>\n<li><code>sat</code> \u2014 o modelo \u00e9 um <strong>contra-exemplo</strong>, e ent\u00e3o <marimo-tex class=\"arithmatex\">||(\\Sigma\\not\\models\\phi||)</marimo-tex>.</li>\n</ul>\n<span class=\"paragraph\">O algoritmo testa valores crescentes de <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> e, para cada <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex>, todos os <marimo-tex class=\"arithmatex\">||(k&lt;n||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "7d676fdf382ca45f83e73281afe8c760",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "cc35749d60ba98435a6a958d6029f81f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"exemplo-d\">Exemplo (D)</h2>\n<span class=\"paragraph\">A propriedade de termina\u00e7\u00e3o \u00e9 <marimo-tex class=\"arithmatex\">||(\\phi\\equiv F(c=2)||)</marimo-tex>. Como <marimo-tex class=\"arithmatex\">||(c\\in\\{0,1,2\\}||)</marimo-tex>,\n<marimo-tex class=\"arithmatex\">||(\\neg\\phi\\equiv G((c=0)\\lor(c=1))||)</marimo-tex>.</span>\n<span class=\"paragraph\">Escolha tamb\u00e9m outras propriedades para ver contra-exemplos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "e8eaff2b8b60f4435fa95125f472b08d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='nWHF-0' random-id='30fc91b0-cfe7-74b1-137d-7ecc6e559a92'><marimo-dropdown data-initial-value='&#91;&quot;F (c = 2)&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003e\u03c6&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;F (c = 2)&quot;,&quot;G (z \u2265 0)&quot;,&quot;G (c = 2 \u2192 z = 0)&quot;,&quot;G (z &#92;u003e 0)  (falsa)&quot;,&quot;(c \u2260 2) U (z = 0)&quot;,&quot;G (c = 1 \u2192 X (c = 0))&quot;,&quot;F (z = 5)  (falsa)&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='nWHF-1' random-id='59499f44-4794-73ab-a2e8-210dd7f0bbb1'><marimo-slider data-initial-value='8' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en m\u00e1ximo&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='12' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "789c0997375655a7d71168764c963d31",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Todas as 36 inst\u00e2ncias <marimo-tex class=\"arithmatex\">||((n,k)||)</marimo-tex> com <marimo-tex class=\"arithmatex\">||(n\\le8||)</marimo-tex> s\u00e3o <code>unsat</code>: <marimo-tex class=\"arithmatex\">||(\\Sigma_{(n,k)}\\models||)</marimo-tex> <strong>F (c = 2)</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "1588ecec58100db5f78b412f7eea6749",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"a-formula-phin-do-texto\">A f\u00f3rmula <marimo-tex class=\"arithmatex\">||(\\Phi(n)||)</marimo-tex> do texto</h3>\n<span class=\"paragraph\">No texto sup\u00f5e-se que o tra\u00e7o tem um la\u00e7o no \u00faltimo estado\n(<marimo-tex class=\"arithmatex\">||(\\alpha_{n+1}=\\alpha_n||)</marimo-tex>, classe <marimo-tex class=\"arithmatex\">||((n)||)</marimo-tex>):</span>\n<marimo-tex class=\"arithmatex\">||[\n\\Phi(n)\\equiv \\mathsf{init}(z_0,c_0)\\land\\bigwedge_{i=0}^{n}\\mathsf{trans}(z_i,c_i,z_{i+1},c_{i+1})\n\\land(z_{n+1}=z_n)\\land(c_{n+1}=c_n)\\land\\bigwedge_{i=0}^{n}\\big((c_i=0)\\lor(c_i=1)\\big)\n||]</marimo-tex><span class=\"paragraph\">Comparamos com a vers\u00e3o <strong>sem</strong> o fecho do la\u00e7o (s\u00f3 um prefixo finito do tra\u00e7o): a\u00ed o <em>solver</em>\nencontra sempre um prefixo que ainda n\u00e3o terminou (basta <marimo-tex class=\"arithmatex\">||(z_0||)</marimo-tex> grande), o que <strong>n\u00e3o</strong> \u00e9 um\ncontra-exemplo de <marimo-tex class=\"arithmatex\">||(F(c=2)||)</marimo-tex>. \u00c9 por isso que o BMC exige tra\u00e7os limitados (com o <em>loop</em>).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "87cc60f9b9b52a0c729bb8a2c0023658",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>n</th>\n<th>\u03a6(n) com la\u00e7o</th>\n<th>s\u00f3 prefixo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 1)</td>\n</tr>\n<tr>\n<td>2</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 2)</td>\n</tr>\n<tr>\n<td>3</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 3)</td>\n</tr>\n<tr>\n<td>4</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 3)</td>\n</tr>\n<tr>\n<td>5</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 4)</td>\n</tr>\n<tr>\n<td>6</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 3)</td>\n</tr>\n<tr>\n<td>7</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 5)</td>\n</tr>\n<tr>\n<td>8</td>\n<td><code>unsat</code></td>\n<td><code>sat</code> (z\u2080 = 5)</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "1b006cdfd1c3fefbfb0825c1d1b4e809",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Conclus\u00e3o.</strong> <marimo-tex class=\"arithmatex\">||(\\Phi(n)||)</marimo-tex> \u00e9 <code>unsat</code> para todos os <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> testados: em nenhum tra\u00e7o limitado\no programa deixa de terminar. Mas, como se discute no texto, isso s\u00f3 garante\n<marimo-tex class=\"arithmatex\">||(\\Sigma_{(n,k)}\\models\\phi||)</marimo-tex> para os <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> testados \u2014 n\u00e3o garante <marimo-tex class=\"arithmatex\">||(\\Sigma\\models\\phi||)</marimo-tex>.\nPelo contr\u00e1rio, um \u00fanico <code>sat</code> (contra-exemplo) refuta a propriedade em todo o <marimo-tex class=\"arithmatex\">||(\\Sigma||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
