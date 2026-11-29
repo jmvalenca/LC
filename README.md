@@ -23,7 +23,16 @@ Os notebooks [marimo](https://marimo.io) estão organizados por capítulo:
 - `cap3_inducao.py` — 0-, 1- e $k$-indução; Exemplo (E)
 - `cap3_lookahead.py` — *look aheads* e propriedades de animação (*liveness*)
 
-### `cap4/` — Capítulo 4 (2.ª parte): verificação com CHC's
+### `cap4/` — Capítulo 4: Verificação de Modelos baseada em SAT
+1.ª parte — SAT *model-checking*, interpolantes e invariantes:
+- `cap4_1_notacao_sat.py` — SAT, SAT⁺ e a notação "livre de variáveis" (`next`, $T^n$, $P^n$); indução e $k$-indução (*Exemplo 1*)
+- `cap4_1_acessibilidade.py` — SFOTS, estados acessíveis/inseguros, o dual $\Sigma^\top$; $R_n$, $U_m$ e $Q_{n,m}$
+- `cap4_1_interpolantes_invariantes.py` — interpolantes de Craig (três métodos) e as várias noções de invariante
+- `cap4_1_mc_interpolantes.py` — o algoritmo de *model-checking* com interpolantes e invariantes
+
+3.ª parte — Cláusulas de Horn com Restrições (CHCs):
+- `cap4_3_chc_exemplos.py` — CHCs: Exemplos A (correção parcial), B (invariantes de ciclos) e C (interpolantes)
+- `cap4_3_chc_transformadores.py` — CHCs e transformadores de predicados; os dois sistemas de segurança; CFAs; o PDR e o MBP
 - `barqueiro.py` — o problema do barqueiro: BMC e alcançabilidade com CHC's (Spacer)
 - `pdr_lia.py` — um PDR didático sobre CHC's com aritmética linear de inteiros
 - `chc_multiplicacao_overflow_a_priori.py` — CHC's para a multiplicação de inteiros com erros
