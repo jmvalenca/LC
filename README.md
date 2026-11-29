@@ -4,7 +4,7 @@ Material para incluir nos apontamentos de Lógica Computacional
 Os notebooks [marimo](https://marimo.io) estão organizados por capítulo:
 
 ### `cap1/` — Capítulo 1: terminologia e introdução
-Ainda sem notebooks.
+- `cap1a_mip.py` — Cap. 1a: *solver* MIP a partir do zero (pontos interiores, branch-and-bound, cortes de Gomory)
 
 ### `cap2/` — Capítulo 2: Programação com Restrições
 - `cap2_alocacao_operadores.py` — alocação de operadores a máquinas (SCIP e GLOP)
