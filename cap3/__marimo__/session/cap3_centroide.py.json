@@ -1,0 +1,191 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "d492053c9d45ea9ab90c93ec1bc11bc6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "e466220f2f45a56fe271106e1c8ffa05",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"capitulo-3-1a-parte-o-problema-do-centroide\">Cap\u00edtulo 3 (1\u00aa parte) \u2014 o problema do centr\u00f3ide</h1>\n<span class=\"paragraph\">Este notebook acompanha a sec\u00e7\u00e3o <em>\"Um exemplo: problema do centro\"</em>.</span>\n<span class=\"paragraph\">O <em>data set</em> \u00e9 formado por <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex> palavras de bits de tamanho <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex>,\n<marimo-tex class=\"arithmatex\">||(W \\equiv \\{w_j \\in \\{0,1\\}^n\\}_{j=1\\cdots m}||)</marimo-tex>.</span>\n<ul>\n<li><strong>dist\u00e2ncia de Hamming</strong>: <marimo-tex class=\"arithmatex\">||(d(x,y) \\equiv |\\{\\,i \\mid x_i \\neq y_i\\,\\}|||)</marimo-tex></li>\n<li><strong>peso de Hamming</strong>: <marimo-tex class=\"arithmatex\">||(|x| \\equiv d(x,0^n)||)</marimo-tex></li>\n<li><strong>excentricidade</strong> de <marimo-tex class=\"arithmatex\">||(x||)</marimo-tex> em rela\u00e7\u00e3o a <marimo-tex class=\"arithmatex\">||(W||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(\\mathbf{ex}(x,W) \\equiv \\max\\{\\,d(x,y) \\mid y \\in W\\,\\}||)</marimo-tex></li>\n</ul>\n<span class=\"paragraph\"><strong>Problema do centr\u00f3ide.</strong> Determinar <marimo-tex class=\"arithmatex\">||(x\\in\\{0,1\\}^n||)</marimo-tex> que minimiza <marimo-tex class=\"arithmatex\">||(\\mathbf{ex}(x,W)||)</marimo-tex>:</span>\n<marimo-tex class=\"arithmatex\">||[\\hat W \\equiv \\min\\{\\,\\mathbf{ex}(x,W) \\mid x\\in\\{0,1\\}^n\\,\\}||]</marimo-tex><span class=\"paragraph\">O m\u00e1ximo \u00e9 codificado por uma vari\u00e1vel <marimo-tex class=\"arithmatex\">||(e||)</marimo-tex> e por uma restri\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(d(x,w_j) \\le e||)</marimo-tex> para cada <marimo-tex class=\"arithmatex\">||(w_j\\in W||)</marimo-tex>.\nMinimiza-se <marimo-tex class=\"arithmatex\">||(e||)</marimo-tex> por <strong>pseudo-otimiza\u00e7\u00e3o</strong>: percorrem-se os valores <marimo-tex class=\"arithmatex\">||(t = 1,2,\\dots||)</marimo-tex> e\no primeiro <marimo-tex class=\"arithmatex\">||(t||)</marimo-tex> para o qual <marimo-tex class=\"arithmatex\">||(e = t||)</marimo-tex> \u00e9 satisfaz\u00edvel \u00e9 o \u00f3timo.</span>\n<span class=\"paragraph\">S\u00e3o apresentadas tr\u00eas vers\u00f5es:</span>\n<ol>\n<li>Z3 com <code>IntVector</code> (como no texto);</li>\n<li>Z3 com o objeto <code>Optimize</code> (otimiza\u00e7\u00e3o exata, para compara\u00e7\u00e3o);</li>\n<li>PySMT com <code>BitVec</code>, para poder comparar <em>solvers</em> (Z3, MathSAT, \u2026 conforme o que estiver instalado).</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "50f9bf29008ed7981601c51471e02fd1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='vblA-0' random-id='c744c958-dbc7-c332-6adf-8bbee7f4a3de'><marimo-slider data-initial-value='16' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en (bits)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='8' data-stop='32' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='vblA-1' random-id='27bf3ee3-6e05-1eec-1cd3-9601b31f0ffe'><marimo-slider data-initial-value='32' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003em (amostras)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='4' data-stop='128' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='vblA-2' random-id='75ba8e5a-b700-0a51-cd32-d0e4c222a6e6'><marimo-number data-initial-value='2026' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esemente&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-debounce='false' data-full-width='false' data-disabled='false'></marimo-number></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "5321cc643619352b05d73adadccaf931",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Data set</strong> (primeiras 8 amostras)</span>\n<div class=\"language-cbmbas codehilite\"><pre><span></span><code><span class=\"mf\">0111001111111101</span>\n<span class=\"mf\">0101110011111001</span>\n<span class=\"mf\">0011101000100111</span>\n<span class=\"mf\">0100101000011010</span>\n<span class=\"mf\">0011001111101101</span>\n<span class=\"mf\">0000110101001111</span>\n<span class=\"mf\">1101011101110000</span>\n<span class=\"mf\">0100001101011111</span>\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "0b996c0d10189df549a89ffad91d3b7b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-z3-com-vetores-de-inteiros\">1. Z3 com vetores de inteiros</h2>\n<span class=\"paragraph\">Cada componente de <marimo-tex class=\"arithmatex\">||(x||)</marimo-tex> \u00e9 um <code>Int</code> restrito a <marimo-tex class=\"arithmatex\">||(\\{0,1\\}||)</marimo-tex>. A dist\u00e2ncia de Hamming entre <marimo-tex class=\"arithmatex\">||(x||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(w||)</marimo-tex>\n\u00e9 a soma das paridades <marimo-tex class=\"arithmatex\">||((x_i + w_i) \\bmod 2||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "b2eea6f7327777da9794a24e0390b2bc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "3e165f09a64c697f76c7acdd58ef7b5c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>t</th>\n<th>resultado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>1</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>2</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>3</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>4</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>5</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>6</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>7</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>8</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>9</td>\n<td><code>sat</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Excentricidade m\u00ednima:</strong> 9<br />\n<strong>Centr\u00f3ide:</strong> <code>1001100100011001</code><br />\nTempo: 3.191 s</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "eabd0a02e165910ee09ea6b0fcb0c32b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"2-z3-com-optimize\">2. Z3 com <code>Optimize</code></h2>\n<span class=\"paragraph\">O mesmo modelo, mas deixando o Z3 minimizar <marimo-tex class=\"arithmatex\">||(e||)</marimo-tex> diretamente.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "b7df8cba04a646193e0df6f57788c59f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Excentricidade m\u00ednima (Optimize):</strong> 9 \u2014 centr\u00f3ide <code>1001100100011001</code> \u2014 94.536 s</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "3128616d2daea743782af8b9eebd083f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-pysmt-com-bitvec\">3. PySMT com <code>BitVec</code></h2>\n<span class=\"paragraph\">Agora <marimo-tex class=\"arithmatex\">||(x||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(e||)</marimo-tex> e cada <marimo-tex class=\"arithmatex\">||(w_j||)</marimo-tex> s\u00e3o <code>BitVec</code> de <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> bits. A dist\u00e2ncia de Hamming \u00e9 o peso de\nHamming do <code>xor</code>, e o peso calcula-se extraindo cada bit e estendendo-o para <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> bits\n(ver a explica\u00e7\u00e3o no StackOverflow citada no texto).</span>\n<blockquote>\n<span class=\"paragraph\"><strong>Nota.</strong> No PySMT o operador <code>==</code> entre f\u00f3rmulas \u00e9 a igualdade <em>sint\u00e1tica</em> do Python;\npara impor <marimo-tex class=\"arithmatex\">||(e = t||)</marimo-tex> usa-se <code>Equals(e, BV(t, n))</code>. As compara\u00e7\u00f5es em <code>BitVec</code> s\u00e3o feitas com\n<code>BVULE</code> (compara\u00e7\u00e3o sem sinal).</span>\n</blockquote>\n<span class=\"paragraph\">O <em>solver</em> MathSAT (<code>msat</code>) s\u00f3 aparece na lista se estiver instalado\n(<code>pysmt-install --msat</code>).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "caa01ed490b7bb24d0ef571e7f8d5133",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "f3787724e9b1a4a697bd6218f09d872a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='emfo-0' random-id='4ac240f7-e73a-420e-e771-e570cd35b04f'><marimo-dropdown data-initial-value='&#91;&quot;z3&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esolver PySMT&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;z3&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "74b7e23a16da244af0367b60e2bb2bbf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "ecd995d32d424377a03bc002aba68634",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>PySMT / <code>z3</code>:</strong> excentricidade 9, centr\u00f3ide <code>1001010001011111</code> \u2014 2.325 s</span>\n<table>\n<thead>\n<tr>\n<th>vers\u00e3o</th>\n<th>excentricidade</th>\n<th>tempo (s)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Z3 <code>IntVector</code></td>\n<td>9</td>\n<td>3.191</td>\n</tr>\n<tr>\n<td>PySMT <code>BitVec</code> (z3)</td>\n<td>9</td>\n<td>2.325</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Verifica\u00e7\u00e3o direta em Python: <marimo-tex class=\"arithmatex\">||(\\mathbf{ex}(x,W)||)</marimo-tex> = 9 (o centr\u00f3ide n\u00e3o \u00e9 necessariamente \u00fanico;\n16 bits).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

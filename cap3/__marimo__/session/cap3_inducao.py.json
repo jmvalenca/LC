@@ -1,0 +1,204 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.0",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "1d96562f0219ebf49fd13d73f78c9522",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"capitulo-3-2a-parte-verificacao-por-inducao-0-1-e-k-inducao\">Cap\u00edtulo 3 (2\u00aa parte) \u2014 verifica\u00e7\u00e3o por indu\u00e7\u00e3o: 0-, 1- e <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o</h1>\n<span class=\"paragraph\">Este notebook acompanha as sec\u00e7\u00f5es <em>\"Verifica\u00e7\u00e3o FOTS em tra\u00e7os n\u00e3o-limitados\"</em>,\n<em>\"Indu\u00e7\u00e3o Simples\"</em>, <strong>Exemplo (E)</strong> e <em>\"<marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-Indu\u00e7\u00e3o\"</em>.</span>\n<span class=\"paragraph\">Dado um FOTS <marimo-tex class=\"arithmatex\">||(\\Sigma\\equiv\\langle X,\\mathsf{init},\\mathsf{trans}\\rangle||)</marimo-tex> e um predicado <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>, quer-se\nprovar a propriedade de seguran\u00e7a <marimo-tex class=\"arithmatex\">||(\\Sigma\\models G\\,P||)</marimo-tex>. As aproxima\u00e7\u00f5es \u00e0 <marimo-tex class=\"arithmatex\">||(\\infty||)</marimo-tex>-indu\u00e7\u00e3o s\u00e3o</span>\n<marimo-tex class=\"arithmatex\">||[\n0\\text{-indu\u00e7\u00e3o}\\;\\Rightarrow\\;1\\text{-indu\u00e7\u00e3o}\\;\\Rightarrow\\;\\cdots\\;\\Rightarrow\\;k\\text{-indu\u00e7\u00e3o}\\;\\Rightarrow\\;\\infty\\text{-indu\u00e7\u00e3o}\\;\\Leftrightarrow\\;\\Sigma\\models G\\,P\n||]</marimo-tex><span class=\"paragraph\">Todas s\u00e3o codificadas como problemas SMT por contradi\u00e7\u00e3o: cada condi\u00e7\u00e3o \u00e9 uma f\u00f3rmula que tem de\nser <code>unsat</code>. Uma resposta <code>sat</code> d\u00e1 um modelo (um contra-exemplo <strong>\u00e0 prova</strong>, que pode n\u00e3o ser\num contra-exemplo <strong>\u00e0 propriedade</strong>).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "79e9be7034ca9c27f79dab3961c2145a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "53cecacf35305d4ae87f2cc909d89262",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "8883f058c284b0c0981e766f34ec27b9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "84fe776fb6114647760d80e01c1474d6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"exemplo-e\">Exemplo (E)</h2>\n<div class=\"language-teratermmacro codehilite\"><pre><span></span><code><span class=\"nv\">assert</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span><span class=\"w\"> </span><span class=\"nv\">and</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"mi\">0</span><span class=\"ss\">)</span>\n<span class=\"mi\">0</span>:<span class=\"w\"> </span><span class=\"k\">while</span><span class=\"w\"> </span><span class=\"ss\">(</span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">!=</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"ss\">)</span>:\n<span class=\"w\">      </span><span class=\"k\">if</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">&gt;</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"k\">then</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"w\"> </span><span class=\"nv\">b</span>\n<span class=\"w\">      </span><span class=\"nv\">elif</span><span class=\"w\"> </span><span class=\"nv\">a</span><span class=\"w\"> </span><span class=\"o\">&lt;</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"k\">then</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"nv\">b</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"w\"> </span><span class=\"nv\">a</span>\n<span class=\"mi\">1</span>:<span class=\"w\"> </span><span class=\"nv\">stop</span>\n</code></pre></div>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(\\mathsf{init}(a,b,c)\\equiv(a&gt;0)\\land(b&gt;0)\\land(c=0)||)</marimo-tex> e</span>\n<marimo-tex class=\"arithmatex\">||[\n\\mathsf{trans}\\equiv\\left\\{\\begin{array}{l}\n(a=b)\\land(c=0)\\land(a'=a)\\land(b'=b)\\land(c'=1)\\;\\lor\\\\\n(a&gt;b)\\land(c=0)\\land(a'+b=a)\\land(b'=b)\\land(c'=0)\\;\\lor\\\\\n(a&lt;b)\\land(c=0)\\land(b'+a=b)\\land(a'=a)\\land(c'=0)\\;\\lor\\\\\n(c=1)\\land(c'=1)\\land(a'=a)\\land(b'=b)\n\\end{array}\\right.\n||]</marimo-tex><span class=\"paragraph\">Propriedade de seguran\u00e7a: <marimo-tex class=\"arithmatex\">||(\\tau\\equiv(a&gt;0)\\land(b&gt;0)||)</marimo-tex>. A 1-indu\u00e7\u00e3o consiste em provar a\ninconsist\u00eancia de</span>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||(\\mathsf{init}(a,b,c)\\land((a\\le0)\\lor(b\\le0))||)</marimo-tex></li>\n<li><marimo-tex class=\"arithmatex\">||(\\mathsf{trans}(a,b,c,a',b',c')\\land(a&gt;0)\\land(b&gt;0)\\land((a'\\le0)\\lor(b'\\le0))||)</marimo-tex></li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "d5882cd2728a0f6f7da37d145d05c8a4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "a495a425ddce038b37a3b7ce391c6a25",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"0-inducao-de-tau\">0-indu\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\tau||)</marimo-tex></h3>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo (contra-exemplo \u00e0 prova)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>\u00acP(x) unsat</td>\n<td>\u274c</td>\n<td>(a=0, b=1, c=0)</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">A 0-indu\u00e7\u00e3o falha (\u00e9 demasiado forte: exige <marimo-tex class=\"arithmatex\">||(\\tau||)</marimo-tex> em <strong>todos</strong> os estados).</span>\n<h3 id=\"1-inducao-de-tau\">1-indu\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\tau||)</marimo-tex></h3>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo (contra-exemplo \u00e0 prova)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>(a) j=0</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>(b) passo</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">As duas condi\u00e7\u00f5es s\u00e3o <code>unsat</code>: <strong><marimo-tex class=\"arithmatex\">||(\\Sigma\\models G\\,\\tau||)</marimo-tex></strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "f583e17b22dab6311733226f92d23387",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Outras propriedades do mesmo programa (escolha uma). Repare que uma propriedade verdadeira pode\nn\u00e3o ser provada por 1-indu\u00e7\u00e3o, porque o passo indutivo considera <strong>todos</strong> os pares de estados,\nincluindo estados inalcan\u00e7\u00e1veis.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "f6c4ed518a6999614f930e0cc542439d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='RGSE-0' random-id='256b223a-fa85-9d3e-96ca-f10332b955bd'><marimo-dropdown data-initial-value='&#91;&quot;c = 1 \u2192 a &#92;u003e 0&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eP&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;(a &#92;u003e 0) \u2227 (b &#92;u003e 0)&quot;,&quot;c = 1 \u2192 a = b&quot;,&quot;c = 1 \u2192 a &#92;u003e 0&quot;,&quot;(c = 0) \u2228 (c = 1)&quot;,&quot;a &#92;u003e 1  (falsa)&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='RGSE-1' random-id='f9fa2939-14b6-80dc-a732-0a4a24bfd99e'><marimo-slider data-initial-value='1' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ek&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='6' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "c67ec3d5a7632736f913d15ae5d80a6c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>1-indu\u00e7\u00e3o de <code>c = 1 \u2192 a &gt; 0</code></strong></span>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo (contra-exemplo \u00e0 prova)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>(a) j=0</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>(b) passo</td>\n<td>\u274c</td>\n<td>(a=0, b=0, c=0) \u2192 (a=0, b=0, c=1)</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>N\u00e3o provado</strong> com este <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "fe910cea5aab28fd4e81deac6f348d3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><blockquote>\n<span class=\"paragraph\">Com <code>c = 1 \u2192 a &gt; 0</code> a 1-indu\u00e7\u00e3o falha no passo: o estado inalcan\u00e7\u00e1vel\n<marimo-tex class=\"arithmatex\">||((a,b,c) = (0,0,0)||)</marimo-tex> satisfaz <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> e transita para <marimo-tex class=\"arithmatex\">||((0,0,1)||)</marimo-tex>, que n\u00e3o satisfaz.\nMas <marimo-tex class=\"arithmatex\">||(\\mathsf{init}||)</marimo-tex> obriga a <marimo-tex class=\"arithmatex\">||(a,b&gt;0||)</marimo-tex> \u2014 o rem\u00e9dio \u00e9 <strong>refor\u00e7ar</strong> a propriedade\n(por exemplo para <marimo-tex class=\"arithmatex\">||(\\tau\\land P||)</marimo-tex>), ou usar <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o: com <marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex> a prova j\u00e1 resulta, porque\num estado <marimo-tex class=\"arithmatex\">||((a,a,1)||)</marimo-tex> com <marimo-tex class=\"arithmatex\">||(a\\le 0||)</marimo-tex> s\u00f3 pode ser atingido a partir de si pr\u00f3prio (que viola <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>) ou de <marimo-tex class=\"arithmatex\">||((a,a,0)||)</marimo-tex>, e <marimo-tex class=\"arithmatex\">||((a,a,0)||)</marimo-tex> com\n<marimo-tex class=\"arithmatex\">||(a\\le 0||)</marimo-tex> n\u00e3o tem antecessores.</span>\n</blockquote>\n<h2 id=\"k-inducao\"><marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o</h2>\n<span class=\"paragraph\">Para <marimo-tex class=\"arithmatex\">||(k+1||)</marimo-tex> c\u00f3pias <marimo-tex class=\"arithmatex\">||(X^{(0)},\\dots,X^{(k)}||)</marimo-tex> das vari\u00e1veis, s\u00e3o inconsistentes:</span>\n<marimo-tex class=\"arithmatex\">||[\n\\text{(a)}\\quad \\mathsf{init}(X^{(0)})\\land\\bigwedge_{i=0}^{j-1}\\mathsf{trans}(X^{(i)},X^{(i+1)})\\land\\neg P(X^{(j)})\\qquad j=0,\\dots,k-1\n||]</marimo-tex><marimo-tex class=\"arithmatex\">||[\n\\text{(b)}\\quad \\Big(\\bigwedge_{i=0}^{k-1}P(X^{(i)})\\land\\mathsf{trans}(X^{(i)},X^{(i+1)})\\Big)\\land\\neg P(X^{(k)})\n||]</marimo-tex><ul>\n<li><code>sat</code> em alguma condi\u00e7\u00e3o (a) \u2014 <strong>contra-exemplo real</strong> a partir de um estado inicial;</li>\n<li>(a) <code>unsat</code> e (b) <code>sat</code> \u2014 a prova falhou com este <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> (o modelo pode come\u00e7ar num estado inalcan\u00e7\u00e1vel).</li>\n</ul>\n<h3 id=\"exemplo-troca-de-variaveis\">Exemplo: troca de vari\u00e1veis</h3>\n<span class=\"paragraph\">Estado <marimo-tex class=\"arithmatex\">||((x,y)||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\mathsf{init}\\equiv(x=0)\\land(y=1)||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\mathsf{trans}\\equiv(x'=y)\\land(y'=x)||)</marimo-tex> e\n<marimo-tex class=\"arithmatex\">||(P\\equiv x\\ge 0||)</marimo-tex>. A 1-indu\u00e7\u00e3o falha (<marimo-tex class=\"arithmatex\">||(x\\ge0||)</marimo-tex> n\u00e3o diz nada sobre <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex>), mas a 2-indu\u00e7\u00e3o resulta:\n<marimo-tex class=\"arithmatex\">||(P(X^{(0)})\\land P(X^{(1)})||)</marimo-tex> d\u00e1 <marimo-tex class=\"arithmatex\">||(x\\ge0||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(y\\ge0||)</marimo-tex>.</span>\n<h3 id=\"exemplo-contador\">Exemplo: contador</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(\\mathsf{init}\\equiv x=0||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\mathsf{trans}\\equiv x'=x+1||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(P\\equiv x\\neq -1||)</marimo-tex>. A propriedade \u00e9\nverdadeira, mas a cadeia <marimo-tex class=\"arithmatex\">||(-k-1,\\dots,-2,-1||)</marimo-tex> refuta a <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o <strong>para todo o <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex></strong>.\nRefor\u00e7ando para <marimo-tex class=\"arithmatex\">||(P^\\ast\\equiv x\\ge 0||)</marimo-tex> a 1-indu\u00e7\u00e3o resulta.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "74b8ddceb0584fd3520f6fbb4dfe3e75",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "79546e7d1237dc244afead88abd3d19c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='nWHF-0' random-id='80464b72-c555-23bf-4bc2-df09d01867ee'><marimo-dropdown data-initial-value='&#91;&quot;troca: x \u2265 0&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eexemplo&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;troca: x \u2265 0&quot;,&quot;troca: x \u2264 1&quot;,&quot;troca: x + y = 1&quot;,&quot;troca: x = 0  (falsa)&quot;,&quot;contador: x \u2260 -1&quot;,&quot;contador: x \u2265 0&quot;,&quot;contador: x \u2260 5  (falsa)&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='nWHF-1' random-id='22e79d97-cfea-4e6e-7d00-ab17e045d7bd'><marimo-slider data-initial-value='6' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ek m\u00e1ximo&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='10' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "74655ff5256c4ab946e9c83f496c10bd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Provado por 2-indu\u00e7\u00e3o</strong> (e n\u00e3o por nenhum <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> menor).</span>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo (contra-exemplo \u00e0 prova)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>(a) j=0</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>(a) j=1</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>(b) passo</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

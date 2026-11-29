@@ -15,8 +15,13 @@ Os notebooks [marimo](https://marimo.io) estão organizados por capítulo:
 - `cap2a_portfolio_clarabel.py` — Cap. 2a: problema do *portfolio* em Clarabel
 - `cap2a_risk_parity.py` — Cap. 2a: *risk parity portfolio* (RPP)
 
-### `cap3/` — Capítulo 3: Introdução ao SMT
-Ainda sem notebooks.
+### `cap3/` — Capítulo 3: *Satisfiability Modulo Theories*
+- `cap3_centroide.py` — problema do centróide (Z3 `IntVector`, `Optimize` e PySMT `BitVec`)
+- `cap3_fsm_btl.py` — FSM, LFSM, ETS e *Bounded Temporal Logic*; Exemplos (A) e (B)
+- `cap3_fots_bmc.py` — FOTS e *Bounded Model Checking*; Exemplos (C) e (D)
+- `cap3_sfots.py` — *Safety* FOTS: $R_k$, $U_m$ e limites superiores indutivos
+- `cap3_inducao.py` — 0-, 1- e $k$-indução; Exemplo (E)
+- `cap3_lookahead.py` — *look aheads* e propriedades de animação (*liveness*)
 
 ### `cap4/` — Capítulo 4 (2.ª parte): verificação com CHC's
 - `barqueiro.py` — o problema do barqueiro: BMC e alcançabilidade com CHC's (Spacer)
