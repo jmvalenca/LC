@@ -2,12 +2,20 @@
 
 Notebooks [marimo](https://marimo.io) com os algoritmos e exemplos do Capítulo 4.
 Dependências: `marimo`, `z3-solver` (e `pysmt`, opcional, para uma célula do primeiro notebook).
+Cada parte lista o material relevante para o respetivo texto, para que se possa estudar uma parte de cada vez; por isso alguns notebooks aparecem em mais do que uma parte.
 
 ### 1.ª parte — SAT *model-checking*, interpolantes e invariantes
 - `cap4_1_notacao_sat.py` — $\mathsf{SAT}$ e $\mathsf{SAT}^+$, tautologias e contra-exemplos; a notação "livre de variáveis": operador $\mathsf{next}$ determinístico, $P'$, $\mathsf{top}$, potências $T^n$ e $P^n$; indução e $k$-indução só com invocações de $\mathsf{SAT}$ (*Exemplo 1*); `Symbol` *versus* `FreshSymbol`
 - `cap4_1_acessibilidade.py` — SFOTS $\langle X,I,T,E\rangle$, estados acessíveis e inseguros, o dual $\Sigma^\top$ com $B\equiv T^{-1}$; $R_n$, $U_m$ e a *query* $Q_{n,m}$ (tabela de BMC e contra-exemplos); invariantes de $T$ e de $B$
 - `cap4_1_interpolantes_invariantes.py` — interpolantes de Craig (mais forte, mais fraco e via CHC/Spacer) e a sua verificação; interpolantes de $Q_{n,m}$ como aproximações superiores; invariantes simples, $k$-invariantes, relativos e $n$-ários
 - `cap4_1_mc_interpolantes.py` — o algoritmo de *model-checking* com interpolantes e invariantes (passos 1–6 e a rotina do majorante $S$), com registo passo a passo, verificação independente do certificado e comparação dos três métodos de interpolação
+
+### 2.ª parte — transformadores de predicados, CFAs e PDR
+- `cap4_3_chc_transformadores.py` — as secções sobre transformadores: $wp$, $sp$, $pre$, $post$ e as conexões de Galois; formas fechadas (atribuição, guarda, escolha, *havoc*); acessibilidade e segurança via $sp^*(I)$ e $pre^*(E)$; as representações de um CFA orientadas às pré-condições ($Q_\ell$, com $wp$) e às pós-condições ($P_\ell$, com $sp$)
+- `chc_multiplicacao_overflow_a_priori.py` — o exemplo "Multiplicação de inteiros com erros": o CFA, as duas abordagens (pré- e pós-condições) e a verificação da correção parcial
+- `chc_multiplicacao_bv6.py` — idem, com `BitVec` de 6 bits
+- `CHC_multiplicacao.xlsx` — tabela de apoio ao exemplo da multiplicação
+- `pdr_lia.py` — o algoritmo PDR: frames, obrigações de prova, bloqueio de cubos e propagação (generalizado de proposições para inteiros)
 
 ### 3.ª parte — Cláusulas de Horn com Restrições (CHCs)
 - `cap4_3_chc_exemplos.py` — definição e classificação de CHCs (facto, regra, objetivo, linear); *Exemplo A* (correção parcial), *Exemplo B* (invariantes de ciclos *while*, incluindo a inicialização errada) e *Exemplo C* (interpolante de Craig por redução a CHC)
