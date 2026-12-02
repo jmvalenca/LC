@@ -20,8 +20,8 @@ def _(mo):
     mo.md(r"""
     # Cap. 1a · Um *solver* MIP a partir do zero
 
-    Este notebook acompanha as secções «Programação Linear (PL)», «Algoritmos para a Programação
-    Inteira Binária», «Algoritmo *split-and-bound*» e «Algoritmo do plano de corte» do
+    Este notebook acompanha as secções «Problemas de Programação», «Algoritmos para a Programação
+    Inteira Binária», «Algoritmo *branch-and-bound*» e «Algoritmo do plano de corte» do
     *Capítulo 1a: Terminologia, Decidibilidade, Satisfabilidade e Realização*.
 
     O objetivo final é um *solver* MIP (*mixed integer programming*) para problemas

@@ -18,7 +18,8 @@ def _(mo):
     mo.md(r"""
     # Um PDR didático sobre CHC's com aritmética linear de inteiros (LIA)
 
-    Este notebook acompanha o Capítulo 4 (2ª parte), secção *"Verificação da correção usando CHC's"*.
+    Este notebook acompanha o Capítulo 4 (3ª parte), secção *"CHCs e o algoritmo PDR"*; o PDR proposicional
+    está na secção *"Property Directed Reachability (PDR)"* da 2ª parte.
     Mostra como um sistema de CHC's **lineares** (um predicado no corpo de cada cláusula) é resolvido
     por um algoritmo do tipo **PDR/IC3**, com os *frames* à vista. É uma versão muito simplificada do
     que o **Spacer** (z3) faz.

@@ -10,16 +10,16 @@ Os apontamentos em formato Markdown. As fórmulas estão em LaTeX (`$$ … $$`);
 
 | Capítulo | Texto | Notebooks |
 |---|---|---|
-| 1 | [Breve Revisão da Lógica](Textos/Cap%C3%ADtulo_1_Breve_Revis%C3%A3o_da_L%C3%B3gica.md) | — |
-| 1a | [Terminologia, Decidibilidade, Satisfabilidade e Realização](Textos/Cap%C3%ADtulo_1a_Terminologia%2C_Decidibilidade%2C_Satisfa.md) | [`cap1/`](cap1/) |
-| 2 | [Programação com Restrições](Textos/Cap%C3%ADtulo_2_Programa%C3%A7%C3%A3o_com_Restri%C3%A7%C3%B5es.md) | [`cap2/`](cap2/) |
-| 2a | [Programação Cónica](Textos/Cap%C3%ADtulo_2a_Programa%C3%A7%C3%A3o_C%C3%B3nica.md) | [`cap2/`](cap2/) (`cap2a_*`) |
-| 3 | [*Satisfiability Modulo Theories* (1.ª parte)](Textos/Cap%C3%ADtulo_3_%E2%80%9CSatisfiability_Modulo_Theories%E2%80%9D_%281%C2%AA_P.md) | [`cap3/`](cap3/) |
-| 3 | [*Satisfiability Modulo Theories* (2.ª parte)](Textos/Cap%C3%ADtulo_3_%E2%80%9CSatisfiability_Modulo_Theories%E2%80%9D_%282.md) | [`cap3/`](cap3/) |
-| 4 | [SAT — Verificação de Modelos (1.ª parte)](Textos/Cap%C3%ADtulo_4_SAT_-_Verifica%C3%A7%C3%A3o_de_Modelos_%281%C2%AA_par.md) | [`cap4/`](cap4/) |
-| 4 | [SAT — Verificação de Modelos (2.ª parte)](Textos/Cap%C3%ADtulo_4_SAT_-_Verifica%C3%A7%C3%A3o_de_Modelos_%282%C2%AA_parte.md) | [`cap4/`](cap4/) |
-| 4 | [SAT — Verificação de Modelos (3.ª parte)](Textos/Cap%C3%ADtulo_4_SAT_-_Verifica%C3%A7%C3%A3o_de_Modelos_3%C2%AA_parte.md) | [`cap4/`](cap4/) |
-| 5 | [Sistemas Híbridos](Textos/Cap%C3%ADtulo_5_Sistemas_H%C3%ADbridos.md) | [`cap5/`](cap5/) |
+| 1 | [Breve Revisão da Lógica](Textos/Cap1_Breve_Revisao_da_Logica.md) | — |
+| 1a | [Terminologia, Decidibilidade, Satisfabilidade e Realização](Textos/Cap1a_Terminologia_Decidibilidade_Satisfabilidade_Realizacao.md) | [`cap1/`](cap1/) |
+| 2 | [Programação com Restrições](Textos/Cap2_Programacao_com_Restricoes.md) | [`cap2/`](cap2/) |
+| 2a | [Programação Cónica](Textos/Cap2a_Programacao_Conica.md) | [`cap2/`](cap2/) (`cap2a_*`) |
+| 3 | [*Satisfiability Modulo Theories* (1.ª parte)](Textos/Cap3_SMT_parte1.md) | [`cap3/`](cap3/) |
+| 3 | [*Satisfiability Modulo Theories* (2.ª parte)](Textos/Cap3_SMT_parte2.md) | [`cap3/`](cap3/) |
+| 4 | [SAT — Verificação de Modelos (1.ª parte)](Textos/Cap4_Verificacao_de_Modelos_parte1.md) | [`cap4/`](cap4/) |
+| 4 | [SAT — Verificação de Modelos (2.ª parte)](Textos/Cap4_Verificacao_de_Modelos_parte2.md) | [`cap4/`](cap4/) |
+| 4 | [SAT — Verificação de Modelos (3.ª parte)](Textos/Cap4_Verificacao_de_Modelos_parte3.md) | [`cap4/`](cap4/) |
+| 5 | [Sistemas Híbridos](Textos/Cap5_Sistemas_Hibridos.md) | [`cap5/`](cap5/) |
 
 ## Notebooks
 
