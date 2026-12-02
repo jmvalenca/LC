@@ -19,7 +19,7 @@ def _(mo):
     # Capítulo 3 (1ª parte) — FSM, LFSM, ETS e *Bounded Temporal Logic*
 
     Este notebook implementa, de forma explícita (enumerando estados), os conceitos das secções
-    *"Máquinas de Estados Finitas"*, *"Labelled FSM"*, *"Error Transition Systems"* e
+    *"Máquinas de Estados Finitas"*, *"Labelled Finite State Machines (LFSM)"*, *"Error Transition Systems"* e
     *"Bounded Temporal Logic"*, e os **Exemplos (A)** e **(B)**.
 
     * Uma FSM é $\Sigma\equiv\langle Q, I, \delta\rangle$ com $Q$ finito, $I\subseteq Q$, $\delta\subseteq Q\times Q$.

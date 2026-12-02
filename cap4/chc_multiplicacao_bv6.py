@@ -17,8 +17,8 @@ def _(mo):
     mo.md(r"""
     # CHC's para a "Multiplicação de inteiros com erros" — overflow a priori, `BitVec` de 6 bits (z3 / Spacer)
 
-    Este notebook codifica em **z3** os dois sistemas de CHC's do Capítulo 4 (2ª parte),
-    secção *"Verificação da correção parcial do programa Multiplicação de Inteiros com Erros"*,
+    Este notebook codifica em **z3** os dois sistemas de CHC's do Capítulo 4 (3ª parte),
+    secção *"CHCs e CFAs"*, para o CFA do exemplo *"Multiplicação de inteiros com erros"* da 2ª parte,
     com as variáveis representadas como **bit-vectors sem sinal de $N = 6$ bits** e
     $L = 2^{6}-1 = 63$, numa **variante em que o overflow é testado a priori**:
     `do` só passa o controlo a `even`/`odd` se o passo seguinte não exceder $L$; caso contrário

@@ -12,10 +12,12 @@ Cada parte lista o material relevante para o respetivo texto, para que se possa 
 
 ### 2.ª parte — transformadores de predicados, CFAs e PDR
 - `cap4_3_chc_transformadores.py` — as secções sobre transformadores: $wp$, $sp$, $pre$, $post$ e as conexões de Galois; formas fechadas (atribuição, guarda, escolha, *havoc*); acessibilidade e segurança via $sp^*(I)$ e $pre^*(E)$; as representações de um CFA orientadas às pré-condições ($Q_\ell$, com $wp$) e às pós-condições ($P_\ell$, com $sp$)
-- `chc_multiplicacao_overflow_a_priori.py` — o exemplo "Multiplicação de inteiros com erros": o CFA, as duas abordagens (pré- e pós-condições) e a verificação da correção parcial
-- `chc_multiplicacao_bv6.py` — idem, com `BitVec` de 6 bits
-- `CHC_multiplicacao.xlsx` — tabela de apoio ao exemplo da multiplicação
-- `pdr_lia.py` — o algoritmo PDR: frames, obrigações de prova, bloqueio de cubos e propagação (generalizado de proposições para inteiros)
+- `chc_multiplicacao_overflow_a_priori.py` — o exemplo A, "Multiplicação de inteiros com erros": o CFA, as duas representações (orientadas às pré- e às pós-condições) e a verificação da correção parcial; o CFA tem o teste de *overflow* feito *a priori* (ramo `do → error`) e as representações são codificadas como sistemas de CHCs, o que só é apresentado na 3.ª parte
+- `chc_multiplicacao_bv6.py` — idem, com `BitVec` de 6 bits (o Spacer esgota o limite de tempo)
+- `CHC_multiplicacao.xlsx` — folha de cálculo com o resumo dos resultados do exemplo da multiplicação
+- `pdr_lia.py` — o algoritmo PDR: frames, obrigações de prova, bloqueio de cubos e propagação; o texto apresenta o PDR proposicional, o notebook generaliza-o a inteiros (LIA) sobre CHCs
+
+O exemplo B ($\Sigma$-Protocol) não tem notebook.
 
 ### 3.ª parte — Cláusulas de Horn com Restrições (CHCs)
 - `cap4_3_chc_exemplos.py` — definição e classificação de CHCs (facto, regra, objetivo, linear); *Exemplo A* (correção parcial), *Exemplo B* (invariantes de ciclos *while*, incluindo a inicialização errada) e *Exemplo C* (interpolante de Craig por redução a CHC)
