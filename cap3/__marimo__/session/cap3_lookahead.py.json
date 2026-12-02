@@ -1,21 +1,14 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.26.0",
+    "marimo_version": "0.25.2",
     "script_metadata_hash": null
   },
   "cells": [
     {
       "id": "Hbol",
       "code_hash": "54a835e80ca535cbc2b6c2bd8dcb1f8e",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
@@ -34,14 +27,7 @@
     {
       "id": "vblA",
       "code_hash": "de861191e13260fd5ee42a22df1b6cc0",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
@@ -60,27 +46,13 @@
     {
       "id": "lEQa",
       "code_hash": "66df90a1a965faf4430241e79009191f",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "PKri",
       "code_hash": "74513142330e8b86a976cbd1b14cb2c1",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"1-p-e-um-conjunto-de-estados-de-paragem\">1. <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> \u00e9 um conjunto de estados de paragem?</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(P\\land T\\land\\neg P'||)</marimo-tex> \u00e9 <code>unsat</code>: \u2705</span>\n<h3 id=\"2-inducao-para-gpast-predicado-binario-k1\">2. Indu\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(G\\,P^\\ast||)</marimo-tex> (predicado bin\u00e1rio, <marimo-tex class=\"arithmatex\">||(k=1||)</marimo-tex>)</h3>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Ambas as condi\u00e7\u00f5es s\u00e3o <code>unsat</code>; logo <marimo-tex class=\"arithmatex\">||(\\Sigma\\models G\\,P^\\ast||)</marimo-tex> e, pela boa funda\u00e7\u00e3o,\n<marimo-tex class=\"arithmatex\">||(\\Sigma\\models F(z=0)||)</marimo-tex>. Juntando o passo 1 (quando <marimo-tex class=\"arithmatex\">||(z=0||)</marimo-tex> o programa transita para\n<marimo-tex class=\"arithmatex\">||(c=1||)</marimo-tex> e fica em <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>), conclui-se <marimo-tex class=\"arithmatex\">||(\\Sigma\\models F\\,P||)</marimo-tex>.</span></span>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
@@ -99,27 +71,13 @@
     {
       "id": "SFPL",
       "code_hash": "8fa7833369f95a93b3bec698164f1e6b",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<marimo-ui-element object-id='SFPL-0' random-id='1e7f047e-3de9-882b-76d0-7b549012dc43'><marimo-text data-initial-value='&quot;Or(And(z0 &#92;u003e 0, z1 &#92;u003c z0), And(z0 == 0, z1 == z0))&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eP*(c0,z0,c1,z1)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-placeholder='&quot;&quot;' data-kind='&quot;text&quot;' data-full-width='true' data-disabled='false' data-debounce='true'></marimo-text></marimo-ui-element>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
       "id": "BYtC",
       "code_hash": "186b81cd52c78a84d7ebbd0ced1bbe0b",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table></span>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
@@ -138,14 +96,7 @@
     {
       "id": "Kclp",
       "code_hash": "489b63b87b026bd326eaa05fdffcf871",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong><marimo-tex class=\"arithmatex\">||(k=1||)</marimo-tex></strong> (predicado bin\u00e1rio):</span>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u274c</td>\n<td>(z=1, c=0) \u2192 (z=1, c=1)</td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u274c</td>\n<td>(z=2, c=1) \u2192 (z=1, c=0) \u2192 (z=1, c=1)</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong><marimo-tex class=\"arithmatex\">||(k=2||)</marimo-tex></strong> (predicado tern\u00e1rio):</span>\n<table>\n<thead>\n<tr>\n<th>condi\u00e7\u00e3o</th>\n<th>unsat?</th>\n<th>modelo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>base  I \u2227 T\u1d4f \u2227 \u00acP\u2217</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n<tr>\n<td>passo P\u2217 \u2227 T\u1d4f\u207a\u00b9 \u2227 \u00acP\u2217'</td>\n<td>\u2705</td>\n<td></td>\n</tr>\n</tbody>\n</table></span>"
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     }
   ]

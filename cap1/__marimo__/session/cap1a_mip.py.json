@@ -1,0 +1,261 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "dca0de0bb26046480017149b9437a5e1",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "6d6fe8ffcf68ea678409fcfa4a12e239",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"cap-1a-um-solver-mip-a-partir-do-zero\">Cap. 1a \u00b7 Um <em>solver</em> MIP a partir do zero</h1>\n<span class=\"paragraph\">Este notebook acompanha as sec\u00e7\u00f5es \u00abPrograma\u00e7\u00e3o Linear (PL)\u00bb, \u00abAlgoritmos para a Programa\u00e7\u00e3o\nInteira Bin\u00e1ria\u00bb, \u00abAlgoritmo <em>split-and-bound</em>\u00bb e \u00abAlgoritmo do plano de corte\u00bb do\n<em>Cap\u00edtulo 1a: Terminologia, Decidibilidade, Satisfabilidade e Realiza\u00e7\u00e3o</em>.</span>\n<span class=\"paragraph\">O objetivo final \u00e9 um <em>solver</em> MIP (<em>mixed integer programming</em>) para problemas</span>\n<marimo-tex class=\"arithmatex\">||[\n\\min_{x}\\; c^\\top x \\quad\\text{s.a.}\\quad A_{ub}\\,x \\le b_{ub},\\quad A_{eq}\\,x = b_{eq},\\quad\n0 \\le x_i \\le 1,\\quad x_i \\in \\{0,1\\}\\ \\text{para}\\ i \\in I,\n||]</marimo-tex><span class=\"paragraph\">em que as vari\u00e1veis em <marimo-tex class=\"arithmatex\">||(I||)</marimo-tex> s\u00e3o inteiras (logo bin\u00e1rias) e as restantes s\u00e3o reais em <marimo-tex class=\"arithmatex\">||([0,1]||)</marimo-tex>.\nConstru\u00edmos, por esta ordem:</span>\n<ol>\n<li>um <em>solver</em> LP pelo <strong>m\u00e9todo dos pontos interiores</strong> (primal-dual, preditor-corretor de Mehrotra);</li>\n<li>a passagem da solu\u00e7\u00e3o interior a um <strong>v\u00e9rtice</strong> (purifica\u00e7\u00e3o), necess\u00e1ria para obter a base do Simplex;</li>\n<li>o algoritmo <strong>branch-and-bound</strong> (o <em>split-and-bound</em> do texto);</li>\n<li>o algoritmo do <strong>plano de corte</strong>, com cortes de Gomory;</li>\n<li>o <strong>MIP</strong>: rondas de cortes na raiz seguidas de branch-and-bound (<em>cut-and-branch</em>).</li>\n</ol>\n<span class=\"paragraph\">S\u00f3 usamos <code>numpy</code>. No fim, se o <code>scipy</code> estiver instalado, os resultados s\u00e3o comparados com o\n<code>scipy.optimize.milp</code> (HiGHS); caso contr\u00e1rio, com uma enumera\u00e7\u00e3o exaustiva das vari\u00e1veis inteiras.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "5bc804ef2f5f155ecb4ef565a6e49c04",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-programacao-linear-pelo-metodo-dos-pontos-interiores\">1. Programa\u00e7\u00e3o linear pelo m\u00e9todo dos pontos interiores</h2>\n<span class=\"paragraph\">Escrevemos o LP na <strong>forma padr\u00e3o</strong> <marimo-tex class=\"arithmatex\">||(\\min c^\\top z||)</marimo-tex> s.a. <marimo-tex class=\"arithmatex\">||(A z = b||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(z \\ge 0||)</marimo-tex>. As condi\u00e7\u00f5es de\notimalidade (KKT) s\u00e3o, com multiplicadores <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex> e folgas duais <marimo-tex class=\"arithmatex\">||(s||)</marimo-tex>:</span>\n<marimo-tex class=\"arithmatex\">||[\nA z = b, \\qquad A^\\top y + s = c, \\qquad z_i\\, s_i = 0, \\qquad z, s \\ge 0 .\n||]</marimo-tex><span class=\"paragraph\">O m\u00e9todo primal-dual segue o <strong>caminho central</strong> <marimo-tex class=\"arithmatex\">||(z_i s_i = \\mu||)</marimo-tex>, com <marimo-tex class=\"arithmatex\">||(\\mu \\to 0||)</marimo-tex>, mantendo\n<marimo-tex class=\"arithmatex\">||(z, s &gt; 0||)</marimo-tex>. Em cada itera\u00e7\u00e3o resolve-se o sistema de Newton</span>\n<marimo-tex class=\"arithmatex\">||[\nA\\,\\Delta z = r_p,\\qquad A^\\top \\Delta y + \\Delta s = r_d,\\qquad\nS\\,\\Delta z + Z\\,\\Delta s = r_{zs},\n||]</marimo-tex><span class=\"paragraph\">com <marimo-tex class=\"arithmatex\">||(r_p = b - Az||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(r_d = c - A^\\top y - s||)</marimo-tex>, que se reduz \u00e0s <strong>equa\u00e7\u00f5es normais</strong>\n<marimo-tex class=\"arithmatex\">||(A D A^\\top \\Delta y = \\cdots||)</marimo-tex>, com <marimo-tex class=\"arithmatex\">||(D = Z S^{-1}||)</marimo-tex> (fatoriza\u00e7\u00e3o de Cholesky).</span>\n<span class=\"paragraph\">O passo <strong>preditor</strong> usa <marimo-tex class=\"arithmatex\">||(r_{zs} = -ZSe||)</marimo-tex> (dire\u00e7\u00e3o afim). Da\u00ed sai o par\u00e2metro de centragem\n<marimo-tex class=\"arithmatex\">||(\\sigma = (\\mu_{\\text{aff}}/\\mu)^3||)</marimo-tex>, e o passo <strong>corretor</strong> usa\n<marimo-tex class=\"arithmatex\">||(r_{zs} = -ZSe - \\Delta Z_{\\text{aff}}\\Delta S_{\\text{aff}} e + \\sigma\\mu e||)</marimo-tex>.\nAo contr\u00e1rio do Simplex, o n\u00famero de itera\u00e7\u00f5es quase n\u00e3o depende da dimens\u00e3o, e o m\u00e9todo \u00e9\npolinomial.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "0464742b3203913bf16318dd42bd5175",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "ac191fa30f0fa058134c5f8e4ee7268b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">O m\u00e9todo sup\u00f5e que o LP \u00e9 vi\u00e1vel. Para <strong>detetar inviabilidade</strong> (indispens\u00e1vel no branch-and-bound)\nusa-se uma <strong>fase I</strong>: minimizar a soma de vari\u00e1veis artificiais <marimo-tex class=\"arithmatex\">||(t||)</marimo-tex> em <marimo-tex class=\"arithmatex\">||(Az + t = b||)</marimo-tex> (com <marimo-tex class=\"arithmatex\">||(b \\ge 0||)</marimo-tex>).\nO LP \u00e9 vi\u00e1vel sse esse m\u00ednimo \u00e9 <marimo-tex class=\"arithmatex\">||(0||)</marimo-tex>. Antes disso removem-se linhas dependentes de <marimo-tex class=\"arithmatex\">||(A||)</marimo-tex>\n(e verifica-se que s\u00e3o consistentes).</span>\n<span class=\"paragraph\">Duas salvaguardas tratam os casos em que o conjunto vi\u00e1vel n\u00e3o tem interior (por exemplo, quando o\nbranch-and-bound fixa vari\u00e1veis): o m\u00e9todo aceita a solu\u00e7\u00e3o quando estagna com res\u00edduos muito\npequenos e, se a fase II falhar, resolve uma formula\u00e7\u00e3o <em>big-M</em> com as artificiais.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "ed532d9d1dc01d4c273b5ea3788bc269",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "bb234cca0ddaad2f72356c3121056220",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"exemplo-o-caminho-dos-pontos-interiores\">Exemplo: o caminho dos pontos interiores</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(\\max\\ x_1 + 2x_2||)</marimo-tex> s.a. <marimo-tex class=\"arithmatex\">||(x_1 + x_2 \\le 1.5||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(-x_1 + x_2 \\le 0.5||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(0 \\le x_1, x_2 \\le 1||)</marimo-tex>.\nNa forma padr\u00e3o: <marimo-tex class=\"arithmatex\">||(z = (x_1, x_2, s_1, s_2, w_1, w_2)||)</marimo-tex>, com folgas <marimo-tex class=\"arithmatex\">||(s||)</marimo-tex> das desigualdades e\n<marimo-tex class=\"arithmatex\">||(w_i = 1 - x_i||)</marimo-tex>. O gr\u00e1fico mostra os iterados <marimo-tex class=\"arithmatex\">||((x_1, x_2)||)</marimo-tex>: atravessam o interior e convergem\npara o v\u00e9rtice \u00f3timo <marimo-tex class=\"arithmatex\">||((0.5, 1)||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "5558937545ec278d9788e190837f6edc",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "ced942baf2895a5f96874b25292a44b1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"2-o-problema-mip-e-a-sua-relaxacao-linear\">2. O problema MIP e a sua relaxa\u00e7\u00e3o linear</h2>\n<span class=\"paragraph\">Um problema \u00e9 um dicion\u00e1rio com <marimo-tex class=\"arithmatex\">||(c||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(A_{ub}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(b_{ub}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(A_{eq}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(b_{eq}||)</marimo-tex> e a m\u00e1scara <code>integer</code>\ndas vari\u00e1veis inteiras. A <strong>relaxa\u00e7\u00e3o linear</strong> com limites <marimo-tex class=\"arithmatex\">||(lb \\le x \\le ub||)</marimo-tex> (o branch-and-bound\naltera-os) passa \u00e0 forma padr\u00e3o com</span>\n<marimo-tex class=\"arithmatex\">||[\nz = (x', s, w),\\qquad x = lb + x',\\qquad A_{ub}x + s = b_{ub},\\qquad x' + w = ub - lb .\n||]</marimo-tex><span class=\"paragraph\">As vari\u00e1veis com <marimo-tex class=\"arithmatex\">||(lb = ub||)</marimo-tex> (fixadas por ramifica\u00e7\u00e3o) saem do problema.</span>\n<span class=\"paragraph\"><strong>Do ponto interior ao v\u00e9rtice.</strong> O m\u00e9todo dos pontos interiores converge para o <em>centro</em> da face\n\u00f3tima, que pode n\u00e3o ser um v\u00e9rtice. Os cortes de Gomory precisam de uma <strong>base</strong> (o quadro do\nSimplex). Por isso a solu\u00e7\u00e3o \u00e9 <strong>purificada</strong>: enquanto as colunas das vari\u00e1veis positivas forem\nlinearmente dependentes, desloca-se <marimo-tex class=\"arithmatex\">||(z||)</marimo-tex> ao longo de uma dire\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(d||)</marimo-tex> do n\u00facleo (<marimo-tex class=\"arithmatex\">||(Ad = 0||)</marimo-tex>), com\n<marimo-tex class=\"arithmatex\">||(c^\\top d \\le 0||)</marimo-tex>, at\u00e9 uma vari\u00e1vel se anular. O resultado \u00e9 um v\u00e9rtice \u00f3timo, e as vari\u00e1veis\npositivas (completadas at\u00e9 \u00e0 caracter\u00edstica de <marimo-tex class=\"arithmatex\">||(A||)</marimo-tex>) formam a base.</span>\n<span class=\"paragraph\">Para cada vari\u00e1vel da forma padr\u00e3o guarda-se ainda a express\u00e3o afim <marimo-tex class=\"arithmatex\">||(z_k = \\alpha_k + \\beta_k^\\top x||)</marimo-tex>\ne se \u00e9 inteira, para exprimir os cortes nas vari\u00e1veis originais. Uma folga <marimo-tex class=\"arithmatex\">||(s_i||)</marimo-tex> \u00e9 inteira quando\na linha <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> tem coeficientes inteiros s\u00f3 nas vari\u00e1veis inteiras e <marimo-tex class=\"arithmatex\">||(b_i||)</marimo-tex> \u00e9 inteiro.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "f7b2cdc8a53580804cb6df76c92d516e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "a576f747735d3926ca2a3b395e2f6173",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "bdade1767662e0d9ddb5ebc8f90389df",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "810a6216082bae2854722e789c765b46",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-branch-and-bound\">3. Branch-and-bound</h2>\n<span class=\"paragraph\">\u00c9 o <em>split-and-bound</em> do texto aplicado \u00e0 relaxa\u00e7\u00e3o linear:</span>\n<ol>\n<li>resolve-se o LP do n\u00f3; se for invi\u00e1vel, ou se o seu valor n\u00e3o for melhor do que a melhor\n   solu\u00e7\u00e3o inteira j\u00e1 encontrada (o <strong>incumbente</strong>), o n\u00f3 \u00e9 podado (<em>bound</em>);</li>\n<li>se a solu\u00e7\u00e3o satisfaz a integralidade, atualiza-se o incumbente;</li>\n<li>sen\u00e3o escolhe-se a vari\u00e1vel inteira mais fracion\u00e1ria <marimo-tex class=\"arithmatex\">||(x_j||)</marimo-tex> e criam-se dois n\u00f3s, com <marimo-tex class=\"arithmatex\">||(x_j = 0||)</marimo-tex>\n   e <marimo-tex class=\"arithmatex\">||(x_j = 1||)</marimo-tex> (<em>split</em>).</li>\n</ol>\n<span class=\"paragraph\">Os n\u00f3s s\u00e3o explorados pelo <strong>melhor limite primeiro</strong> (uma fila de prioridade ordenada pelo valor\ndo LP). Como cada ramifica\u00e7\u00e3o fixa uma vari\u00e1vel bin\u00e1ria, a \u00e1rvore \u00e9 finita e o algoritmo termina.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "005a26829f2966af930ce6566574b1ff",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "0b1ccad3a456d90806e5f283eb811f3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"exemplo-mochila-binaria\">Exemplo: mochila bin\u00e1ria</h3>\n<span class=\"paragraph\">Itens com valor <marimo-tex class=\"arithmatex\">||(v||)</marimo-tex> e peso <marimo-tex class=\"arithmatex\">||(p||)</marimo-tex>, capacidade <marimo-tex class=\"arithmatex\">||(W||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(\\max \\sum v_i x_i||)</marimo-tex> s.a. <marimo-tex class=\"arithmatex\">||(\\sum p_i x_i \\le W||)</marimo-tex>,\n<marimo-tex class=\"arithmatex\">||(x \\in \\{0,1\\}^n||)</marimo-tex> (minimizamos <marimo-tex class=\"arithmatex\">||(-v^\\top x||)</marimo-tex>).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "c4c07b3d73589cae9f8fbe3be8f94857",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "38cbec19e26b353c7d9ade19a930a38c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-plano-de-corte-com-cortes-de-gomory\">4. Plano de corte com cortes de Gomory</h2>\n<span class=\"paragraph\">Seja <marimo-tex class=\"arithmatex\">||(x^\\ast||)</marimo-tex> o v\u00e9rtice \u00f3timo da relaxa\u00e7\u00e3o e <marimo-tex class=\"arithmatex\">||(x_k||)</marimo-tex> uma vari\u00e1vel inteira <strong>b\u00e1sica</strong> com valor\nfracion\u00e1rio. A linha do quadro do Simplex \u00e9</span>\n<marimo-tex class=\"arithmatex\">||[\nx_k + \\sum_{j \\in N} \\bar a_j\\, z_j = \\bar b, \\qquad \\bar b = x_k^\\ast,\n||]</marimo-tex><span class=\"paragraph\">com <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> as vari\u00e1veis n\u00e3o b\u00e1sicas (todas nulas em <marimo-tex class=\"arithmatex\">||(x^\\ast||)</marimo-tex>). Seja <marimo-tex class=\"arithmatex\">||(f(a) = a - \\lfloor a\\rfloor||)</marimo-tex> e\n<marimo-tex class=\"arithmatex\">||(f_0 = f(\\bar b) \\in (0,1)||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Problemas inteiros puros</strong> (todas as <marimo-tex class=\"arithmatex\">||(z_j||)</marimo-tex> inteiras): o corte fracion\u00e1rio de Gomory, que \u00e9 o do\ntexto, \u00e9 <marimo-tex class=\"arithmatex\">||(\\sum_{j\\in N} f(\\bar a_j)\\, z_j \\ge f_0||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Problemas mistos</strong>: usa-se o corte de Gomory inteiro-misto (GMI),</span>\n<span class=\"paragraph\">$$\n\\sum_{\\substack{j \\text{inteira}\\ f_j \\le f_0}} \\frac{f_j}{f_0}\\, z_j</span>\n<ul>\n<li>\\sum_{\\substack{j \\text{inteira}\\ f_j &gt; f_0}} \\frac{1-f_j}{1-f_0}\\, z_j</li>\n<li>\\sum_{\\substack{j \\text{real}\\ \\bar a_j &gt; 0}} \\frac{\\bar a_j}{f_0}\\, z_j</li>\n<li>\\sum_{\\substack{j \\text{real}\\ \\bar a_j &lt; 0}} \\frac{-\\bar a_j}{1-f_0}\\, z_j \\;\\ge\\; 1,\n\\qquad f_j = f(\\bar a_j).\n$$</li>\n</ul>\n<span class=\"paragraph\">Ambos s\u00e3o <strong>v\u00e1lidos</strong> (nenhuma solu\u00e7\u00e3o inteira \u00e9 eliminada) e <strong>separam</strong> <marimo-tex class=\"arithmatex\">||(x^\\ast||)</marimo-tex>: em <marimo-tex class=\"arithmatex\">||(x^\\ast||)</marimo-tex> o\nlado esquerdo vale <marimo-tex class=\"arithmatex\">||(0||)</marimo-tex>. Substituindo <marimo-tex class=\"arithmatex\">||(z_j = \\alpha_j + \\beta_j^\\top x||)</marimo-tex>, o corte passa a uma\ndesigualdade <marimo-tex class=\"arithmatex\">||(g^\\top x \\le h||)</marimo-tex> nas vari\u00e1veis originais, que se <strong>acrescenta</strong> ao problema.</span>\n<span class=\"paragraph\">Na pr\u00e1tica filtram-se os cortes: exige-se uma viola\u00e7\u00e3o normalizada m\u00ednima (efic\u00e1cia) e rejeitam-se\ncortes quase paralelos aos existentes, porque estes deixam o LP mal condicionado. O plano de corte\npuro pode por isso <strong>estagnar</strong> (<code>stalled</code>) antes de chegar a uma solu\u00e7\u00e3o inteira; \u00e9 o que motiva o\nMIP da sec\u00e7\u00e3o 5.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "e10b9f19e294e1c35b62df78094fe67f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "47bf1309ee6a34a5568d76a2e508baf7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"exemplo-a-regra-antiga-do-texto-e-os-cortes-de-gomory\">Exemplo: a regra antiga do texto e os cortes de Gomory</h3>\n<span class=\"paragraph\">A vers\u00e3o anterior do texto substitu\u00eda <marimo-tex class=\"arithmatex\">||(c_0||)</marimo-tex> por <marimo-tex class=\"arithmatex\">||(\\lfloor c^\\ast\\rfloor||)</marimo-tex>, com <marimo-tex class=\"arithmatex\">||(c^\\ast = \\sum_i c_i x^\\ast_i||)</marimo-tex>\ncalculado na solu\u00e7\u00e3o do LP. Isso <strong>n\u00e3o \u00e9 um corte v\u00e1lido</strong>: as solu\u00e7\u00f5es inteiras s\u00f3 garantem\n<marimo-tex class=\"arithmatex\">||(\\sum_i c_i w_i \\le c_0||)</marimo-tex>. Com o problema bin\u00e1rio</span>\n<marimo-tex class=\"arithmatex\">||[\n-2x_1 - 3x_2 \\le -3,\\qquad 2x_1 + 2x_2 + 2x_3 \\le 4,\\qquad 3x_1 - 3x_2 - 3x_3 \\le -1,\n||]</marimo-tex><span class=\"paragraph\">que tem a solu\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||((0,1,0)||)</marimo-tex>, a regra antiga responde <code>unsat</code>. Os cortes de Gomory encontram a solu\u00e7\u00e3o.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "a937e8470f91a9637a3c1ea57bd250a6",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "2618749511482eb7514130548b170b58",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "2fa3ff6502cce3481ea0c944797e6f8a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"5-o-solver-mip-cortes-na-raiz-branch-and-bound\">5. O <em>solver</em> MIP: cortes na raiz + branch-and-bound</h2>\n<span class=\"paragraph\">Os dois algoritmos complementam-se. Os cortes apertam a relaxa\u00e7\u00e3o (o limite inferior sobe), mas\nsozinhos podem estagnar. O branch-and-bound termina sempre, mas a \u00e1rvore pode ser grande se a\nrelaxa\u00e7\u00e3o for fraca. O <em>solver</em> faz algumas rondas de cortes de Gomory na raiz e depois o\nbranch-and-bound sobre o problema com os cortes (<em>cut-and-branch</em>).</span>\n<span class=\"paragraph\">Os cortes gerados na raiz, com os limites originais <marimo-tex class=\"arithmatex\">||([0,1]||)</marimo-tex>, s\u00e3o <strong>globalmente v\u00e1lidos</strong> e podem\nficar em todos os n\u00f3s. Cortes gerados dentro da \u00e1rvore s\u00f3 seriam v\u00e1lidos na sub\u00e1rvore\n(<em>branch-and-cut</em>), e n\u00e3o os usamos aqui.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "bb6af4ede3730a0c47989408d069d115",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "5f014bb53e65ec2182263fc19c601ec8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"exemplo-misto-localizacao-de-armazens-com-capacidades\">Exemplo misto: localiza\u00e7\u00e3o de armaz\u00e9ns com capacidades</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(m||)</marimo-tex> armaz\u00e9ns candidatos (bin\u00e1rias <marimo-tex class=\"arithmatex\">||(y_i||)</marimo-tex>: abrir o armaz\u00e9m <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex>, custo fixo <marimo-tex class=\"arithmatex\">||(f_i||)</marimo-tex>, capacidade <marimo-tex class=\"arithmatex\">||(Q_i||)</marimo-tex>)\nservem <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> clientes com procura <marimo-tex class=\"arithmatex\">||(q_j||)</marimo-tex>. A vari\u00e1vel real <marimo-tex class=\"arithmatex\">||(x_{ij} \\in [0,1]||)</marimo-tex> \u00e9 a fra\u00e7\u00e3o da procura do\ncliente <marimo-tex class=\"arithmatex\">||(j||)</marimo-tex> servida pelo armaz\u00e9m <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> (custo <marimo-tex class=\"arithmatex\">||(d_{ij}||)</marimo-tex>):</span>\n<marimo-tex class=\"arithmatex\">||[\n\\min \\sum_i f_i y_i + \\sum_{ij} d_{ij} x_{ij}\\quad\\text{s.a.}\\quad\n\\sum_i x_{ij} = 1,\\qquad \\sum_j q_j\\, x_{ij} \\le Q_i\\, y_i .\n||]</marimo-tex><span class=\"paragraph\">A relaxa\u00e7\u00e3o abre os armaz\u00e9ns \"em parte\" (<marimo-tex class=\"arithmatex\">||(0 &lt; y_i &lt; 1||)</marimo-tex>), por isso o seu limite fica longe do \u00f3timo.\nOs cortes sobem o limite mas estagnam; o branch-and-bound fecha a diferen\u00e7a, e com os cortes da\nraiz precisa de menos n\u00f3s.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "e3f33351548b8a7679b5956fdf91f9ba",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "a1bd4342f0b46f88ce5a0e5f9a00d84a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"6-validacao-em-instancias-aleatorias\">6. Valida\u00e7\u00e3o em inst\u00e2ncias aleat\u00f3rias</h2>\n<span class=\"paragraph\">Gera inst\u00e2ncias aleat\u00f3rias com restri\u00e7\u00f5es de tipo mochila (coeficientes n\u00e3o negativos) e restri\u00e7\u00f5es\nde sinal misto, e compara os tr\u00eas algoritmos com a refer\u00eancia: <code>scipy.optimize.milp</code> (HiGHS), se\nestiver instalado, sen\u00e3o a enumera\u00e7\u00e3o exaustiva. Para o plano de corte puro, quando estagna, s\u00f3 se\nverifica que o limite obtido n\u00e3o ultrapassa o \u00f3timo.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "221260902cd803ada4305422fc5aa7c5",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "645b480aaa11fe42b911a60c3f875926",
+      "outputs": [],
+      "console": []
+    }
+  ]
+}

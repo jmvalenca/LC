@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.26.0"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -182,10 +182,23 @@ def _():
     from pysmt.shortcuts import (And, BV, BVAdd, BVExtract, BVULE, BVXor, BVZExt,
                                  Equals, Solver, Symbol, get_env)
     import pysmt.typing as types
+    from pysmt.logics import QF_UFLRA, QF_UFIDL, QF_LRA, QF_IDL, QF_LIA, LIA
 
     solvers_disponiveis = sorted(get_env().factory.all_solvers().keys())
-    return (And, BV, BVAdd, BVExtract, BVULE, BVXor, BVZExt, Equals, Solver,
-            Symbol, solvers_disponiveis, types)
+    return (
+        And,
+        BV,
+        BVAdd,
+        BVExtract,
+        BVULE,
+        BVXor,
+        BVZExt,
+        Equals,
+        Solver,
+        Symbol,
+        solvers_disponiveis,
+        types,
+    )
 
 
 @app.cell
@@ -199,8 +212,36 @@ def _(mo, solvers_disponiveis):
 
 
 @app.cell
-def _(And, BV, BVAdd, BVExtract, BVULE, BVXor, BVZExt, Equals, Solver, Symbol,
-      W, n, solver_ui, time, types):
+def _():
+
+    # Escolha de "solver"
+    # Add a solver to the environment
+    #name = "mathsat"
+    #path = ["/usr/local/bin/mathsat"]
+    #logics = [LIA]
+    #env = get_env()
+    #env.factory.add_generic_solver(name, path, logics)
+    return
+
+
+@app.cell
+def _(
+    And,
+    BV,
+    BVAdd,
+    BVExtract,
+    BVULE,
+    BVXor,
+    BVZExt,
+    Equals,
+    Solver,
+    Symbol,
+    W,
+    n,
+    solver_ui,
+    time,
+    types,
+):
     def bv_de_lista(w):
         return BV(int("".join(map(str, reversed(w))), 2), n)   # bit i = w[i]
 

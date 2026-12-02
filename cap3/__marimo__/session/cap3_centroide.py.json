@@ -1,7 +1,7 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.26.0",
+    "marimo_version": "0.25.2",
     "script_metadata_hash": null
   },
   "cells": [
@@ -38,7 +38,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='vblA-0' random-id='c744c958-dbc7-c332-6adf-8bbee7f4a3de'><marimo-slider data-initial-value='16' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en (bits)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='8' data-stop='32' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='vblA-1' random-id='27bf3ee3-6e05-1eec-1cd3-9601b31f0ffe'><marimo-slider data-initial-value='32' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003em (amostras)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='4' data-stop='128' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='vblA-2' random-id='75ba8e5a-b700-0a51-cd32-d0e4c222a6e6'><marimo-number data-initial-value='2026' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esemente&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-debounce='false' data-full-width='false' data-disabled='false'></marimo-number></marimo-ui-element></div>"
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='vblA-0' random-id='ecafb1ed-575d-5048-3744-7ca52ac28719'><marimo-slider data-initial-value='16' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003en (bits)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='8' data-stop='32' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='vblA-1' random-id='e352b165-9eb4-cb18-6612-c8477babba57'><marimo-slider data-initial-value='32' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003em (amostras)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='4' data-stop='128' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='vblA-2' random-id='f3507581-53f8-571d-2a1f-008a70e5ebb2'><marimo-number data-initial-value='2026' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esemente&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-debounce='false' data-full-width='false' data-disabled='false'></marimo-number></marimo-ui-element></div>"
           }
         }
       ],
@@ -90,7 +90,7 @@
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>t</th>\n<th>resultado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>1</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>2</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>3</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>4</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>5</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>6</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>7</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>8</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>9</td>\n<td><code>sat</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Excentricidade m\u00ednima:</strong> 9<br />\n<strong>Centr\u00f3ide:</strong> <code>1001100100011001</code><br />\nTempo: 3.191 s</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>t</th>\n<th>resultado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>1</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>2</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>3</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>4</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>5</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>6</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>7</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>8</td>\n<td><code>unsat</code></td>\n</tr>\n<tr>\n<td>9</td>\n<td><code>sat</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Excentricidade m\u00ednima:</strong> 9<br />\n<strong>Centr\u00f3ide:</strong> <code>1011010001011011</code><br />\nTempo: 5.646 s</span></span>"
           }
         }
       ],
@@ -116,7 +116,7 @@
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Excentricidade m\u00ednima (Optimize):</strong> 9 \u2014 centr\u00f3ide <code>1001100100011001</code> \u2014 94.536 s</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Excentricidade m\u00ednima (Optimize):</strong> 9 \u2014 centr\u00f3ide <code>1001010001011111</code> \u2014 7.751 s</span></span>"
           }
         }
       ],
@@ -137,7 +137,7 @@
     },
     {
       "id": "Kclp",
-      "code_hash": "caa01ed490b7bb24d0ef571e7f8d5133",
+      "code_hash": "c2b51ce7b67f5e7339ccc8fc92ff00f4",
       "outputs": [
         {
           "type": "data",
@@ -155,7 +155,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='emfo-0' random-id='4ac240f7-e73a-420e-e771-e570cd35b04f'><marimo-dropdown data-initial-value='&#91;&quot;z3&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esolver PySMT&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;z3&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='emfo-0' random-id='6dc213ca-76e1-19c3-c0f8-f265e4d6fbbd'><marimo-dropdown data-initial-value='[&quot;cvc5&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esolver PySMT&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;cvc5&quot;,&quot;yices&quot;,&quot;z3&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element>"
           }
         }
       ],
@@ -163,7 +163,7 @@
     },
     {
       "id": "Hstk",
-      "code_hash": "74b7e23a16da244af0367b60e2bb2bbf",
+      "code_hash": "0d0acc5c0ed4c0651dfd24ee6961364a",
       "outputs": [
         {
           "type": "data",
@@ -176,12 +176,25 @@
     },
     {
       "id": "nWHF",
+      "code_hash": "74b7e23a16da244af0367b60e2bb2bbf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
       "code_hash": "ecd995d32d424377a03bc002aba68634",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>PySMT / <code>z3</code>:</strong> excentricidade 9, centr\u00f3ide <code>1001010001011111</code> \u2014 2.325 s</span>\n<table>\n<thead>\n<tr>\n<th>vers\u00e3o</th>\n<th>excentricidade</th>\n<th>tempo (s)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Z3 <code>IntVector</code></td>\n<td>9</td>\n<td>3.191</td>\n</tr>\n<tr>\n<td>PySMT <code>BitVec</code> (z3)</td>\n<td>9</td>\n<td>2.325</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Verifica\u00e7\u00e3o direta em Python: <marimo-tex class=\"arithmatex\">||(\\mathbf{ex}(x,W)||)</marimo-tex> = 9 (o centr\u00f3ide n\u00e3o \u00e9 necessariamente \u00fanico;\n16 bits).</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>PySMT / <code>z3</code>:</strong> excentricidade 9, centr\u00f3ide <code>1001100100011001</code> \u2014 1.439 s</span>\n<table>\n<thead>\n<tr>\n<th>vers\u00e3o</th>\n<th>excentricidade</th>\n<th>tempo (s)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Z3 <code>IntVector</code></td>\n<td>9</td>\n<td>5.646</td>\n</tr>\n<tr>\n<td>PySMT <code>BitVec</code> (z3)</td>\n<td>9</td>\n<td>1.439</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Verifica\u00e7\u00e3o direta em Python: <marimo-tex class=\"arithmatex\">||(\\mathbf{ex}(x,W)||)</marimo-tex> = 9 (o centr\u00f3ide n\u00e3o \u00e9 necessariamente \u00fanico;\n16 bits).</span></span>"
           }
         }
       ],
