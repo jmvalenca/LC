@@ -223,5 +223,128 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Comparação com o PDR
+
+    Os mesmos sistemas são agora entregues ao PDR didático de `pdr_lia.py` e ao Spacer do Z3. Cada SFOTS
+    $\langle X,I,T,E\rangle$ passa a um CFA com os ramos `system → do` ($I(X')$), `do → do` ($T(X,X')$) e
+    `do → error` ($E(X)$, com $X'=X$). As variáveis booleanas são codificadas como inteiros em $\{0,1\}$,
+    porque o PDR do repositório só trata inteiros. Mede-se o nº de chamadas a `Solver.check`: o Spacer conta
+    como uma só chamada, e na heurística não se conta a eliminação de quantificadores dos interpolantes.
+    """)
+    return
+
+
+@app.cell
+def _(z3):
+    from pdr_lia import app as _app_pdr
+
+    _, _dp = _app_pdr.run()
+    PDR, spacer, e_modelo = _dp["PDR"], _dp["spacer"], _dp["e_modelo"]
+    CFA = type(_dp["exemplos"]()["1. contador (seguro)"])
+
+    def para_cfa(sf):
+        """SFOTS -> CFA system → do → error; booleanos como inteiros em {0, 1}."""
+        nomes = list(sf.X)
+        X = {v: z3.Int(v) for v in nomes}
+        Xp = {v: z3.Int(v + "'") for v in nomes}
+        boo = [v for v, s in sf.X.items() if s == z3.BoolSort()]
+
+        def st(D):
+            return {v: (D[v] == 1 if v in boo else D[v]) for v in nomes}
+
+        def dom(D):
+            return z3.And([z3.And(D[v] >= 0, D[v] <= 1) for v in boo]) if boo else z3.BoolVal(True)
+
+        ramos = {("system", "do"): z3.And(sf.I(st(Xp)), dom(Xp)),
+                 ("do", "do"): z3.And(dom(X), sf.T(st(X), st(Xp)), dom(Xp)),
+                 ("do", "error"): z3.And(dom(X), sf.E(st(X)), z3.And([Xp[v] == X[v] for v in nomes]))}
+        c = CFA(nomes, ramos, "SFOTS")
+        c.X, c.Xp = [X[v] for v in nomes], [Xp[v] for v in nomes]
+        return c
+
+    def com_contagem(f):
+        """Corre f() e devolve (resultado, nº de chamadas a Solver.check, segundos)."""
+        import time
+        original, n = z3.Solver.check, [0]
+
+        def conta(self, *a):
+            n[0] += 1
+            return original(self, *a)
+
+        z3.Solver.check = conta
+        t = time.time()
+        try:
+            r = f()
+        finally:
+            z3.Solver.check = original
+        return r, n[0], time.time() - t
+
+    return PDR, com_contagem, e_modelo, para_cfa, spacer
+
+
+@app.cell
+def _(mo):
+    pdr_ui = mo.ui.run_button(label="Comparar com o PDR e o Spacer")
+    pdr_ui
+    return (pdr_ui,)
+
+
+@app.cell
+def _(PDR, TODOS, com_contagem, e_modelo, mo, model_check, para_cfa, pdr_ui, spacer):
+    mo.stop(not pdr_ui.value, mo.md("_Carregue no botão (demora cerca de 20 segundos)._"))
+    _ver = {"sat": "safe", "unsat": "unsafe"}
+    _lin, _invs = [], []
+    for _nome, _mk in TODOS.items():
+        _S = para_cfa(_mk())
+        _p = PDR(_S, max_N=16, max_passos=300)
+        (_r, _w), _c1, _t1 = com_contagem(_p.resolve)
+        (_rs, _is), _c2, _t2 = com_contagem(lambda: spacer(_S, 20_000))
+        _h, _c3, _t3 = com_contagem(lambda: model_check(_mk(), "heurística"))
+        _ok = " ✅" if _rs == "sat" and e_modelo(_S, _is) else ""
+        _lin.append(f"| {_nome} | {_ver.get(_r, _r)}, N = {_p.N}, {_p.passos} obrigações, {_c1} chamadas, "
+                    f"{_t1:.1f} s | {_ver.get(_rs, _rs)}{_ok}, {_t2:.1f} s | {_h[0]}, {_h[1]} ciclos, "
+                    f"{_c3} chamadas, {_t3:.1f} s |")
+        if _r == "sat":
+            _invs.append(f"| {_nome} | `{' '.join(str(_w['do']).split())}` | "
+                         f"`{' '.join(str(_is['do']).split()) if _rs == 'sat' else ''}` |")
+    mo.md("| SFOTS | PDR do repositório | Spacer | heurística |\n|---|---|---|---|\n" + "\n".join(_lin)
+          + "\n\n**Invariantes no local `do`** (✅ = o modelo do Spacer passa a verificação independente)\n\n"
+          + "| SFOTS | PDR | Spacer |\n|---|---|---|\n" + "\n".join(_invs))
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### O que o PDR faz de diferente
+
+    Resultados obtidos (z3 5.5.0): o PDR resolve tudo o que o algoritmo com interpolantes resolve e ainda o
+    **contador par**; mas no **relógio inseguro** precisa de $N=15$ frames, 152 obrigações, cerca de 1870 chamadas e
+    15 s, contra 0,6 s da heurística. O Spacer resolve todos os sistemas instantaneamente.
+
+    1. **Generaliza.** Os interpolantes forte e fraco são os dois extremos: o conjunto exato $\mathsf{Post}^n(I)$ e o
+       complemento exato de $\mathsf{Pre}^m(E)$. O PDR, ao bloquear um cubo, retira-lhe literais enquanto o cubo
+       continuar sem predecessores no frame anterior. No *ciclo 0..5* encontra $x>-3$ em $N=2$: não é o conjunto
+       acessível $\{0,\dots,5\}$ nem $\neg\mathsf{Pre}^m(E)$, mas a generalização de $x=-3$ para $x\le-3$. No
+       *contador par* encontra $x\ge0\land x\notin\{1,3,5,7\}$, que usa o facto de o contador nunca descer. O que
+       conta não é escolher entre forte e fraco, mas ter **interpolantes intermédios**.
+    2. **Junta as duas direções.** As obrigações de prova partem de $E$ e recuam (como o fraco); os frames $F_i$ são
+       majorantes dos estados acessíveis em $\le i$ passos (como a acumulação $S$ do forte). A escolha que a
+       heurística tenta adivinhar em cada ciclo é feita pelo PDR em cada obrigação.
+    3. **Não desenrola $T$.** Cada pergunta ao solver usa um só passo de $T$ entre dois frames, enquanto
+       $Q_{n,m}$ cresce com $n+m$.
+    4. **É fraco a encontrar contra-exemplos.** No relógio o contra-exemplo tem 13 transições, e o PDR precisa de
+       15 frames (mais as arestas de entrada e de saída do CFA), construindo e bloqueando obrigações pelo caminho.
+       O algoritmo com interpolantes é, no fundo, BMC e encontra-o diretamente.
+
+    O Spacer junta o melhor dos dois mundos: é um PDR que generaliza os lemas com interpolação e usa MBP para os
+    predecessores (ver a 3.ª parte do capítulo).
+    """)
+    return
+
+
 if __name__ == "__main__":
     app.run()
