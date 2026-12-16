@@ -9,7 +9,12 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 with app.setup:
+    import pytest
     import z3
+    try:                                # o PySMT (e, através dele, o MathSAT) é opcional
+        import pysmt.shortcuts as pysmt
+    except Exception:
+        pysmt = None
 
 
 @app.function
@@ -81,9 +86,43 @@ def itp_spacer(A, B, timeout=10_000):
 
 
 @app.function
+def mathsat_disponivel():
+    """Esta máquina tem o MathSAT instalado e acessível através do PySMT?
+    (Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.)"""
+    if pysmt is None:
+        return False
+    try:
+        return "msat" in pysmt.get_env().factory.all_solvers()
+    except Exception:
+        return False
+
+
+@app.function
+def itp_mathsat(A, B):
+    """Interpolante de Craig calculado pelo MathSAT, que o extrai da prova por refutação de A ∧ B.
+    É a alternativa ao cálculo via CHC's de `itp_spacer`; só funciona se `mathsat_disponivel()`.
+
+    As fórmulas Z3 são convertidas para o PySMT (e o resultado de volta) pelo conversor do solver z3 do PySMT."""
+    if not mathsat_disponivel():
+        raise RuntimeError("o MathSAT não está instalado nesta máquina")
+    with pysmt.Solver(name="z3") as ponte:
+        conv = ponte.converter
+        try:
+            C = pysmt.binary_interpolant(conv.back(A), conv.back(B), solver_name="msat")
+        except Exception as e:
+            raise RuntimeError(f"o MathSAT não calculou o interpolante: {e}")
+        if C is None:
+            raise RuntimeError("A ∧ B é satisfazível: não existe interpolante")
+        return simplifica(conv.convert(C))
+
+
+@app.function
 def interpolantes():
-    """Os três métodos de interpolação, por nome."""
-    return {"mais forte (∃ de A)": itp_forte, "mais fraco (¬∃ de B)": itp_fraco, "Spacer (CHC)": itp_spacer}
+    """Os métodos de interpolação, por nome: os três de sempre e, se a máquina o tiver, o MathSAT."""
+    metodos = {"mais forte (∃ de A)": itp_forte, "mais fraco (¬∃ de B)": itp_fraco, "Spacer (CHC)": itp_spacer}
+    if mathsat_disponivel():
+        metodos["MathSAT (refutação)"] = itp_mathsat
+    return metodos
 
 
 @app.function
@@ -233,7 +272,9 @@ class TestModelCheckingInterpolantes:
 
     def test_registos(self):
         assert len(sistemas()) == 8 and all(isinstance(mk(), SFOTS) for mk in sistemas().values())
-        assert list(interpolantes().values()) == [itp_forte, itp_fraco, itp_spacer]
+        metodos = list(interpolantes().values())
+        assert metodos[:3] == [itp_forte, itp_fraco, itp_spacer]
+        assert metodos[3:] == ([itp_mathsat] if mathsat_disponivel() else [])
 
     def test_interpolantes(self):
         x, y, z = z3.Ints("x y z")
@@ -276,6 +317,29 @@ class TestModelCheckingInterpolantes:
     def test_nunca_declara_inseguro_um_sistema_seguro(self):
         sf = sistemas()["Exemplo A: contador com on/off (seguro)"]()
         assert model_check(sf, itp_forte, max_iter=4)[0] in ("safe", "unknown")
+
+    def test_mathsat(self):
+        x, y, z = z3.Ints("x y z")
+        A, B = z3.And(x > 0, y == x + 1), z3.And(y < 0, z == y)
+        assert mathsat_disponivel() in (True, False)
+        if not mathsat_disponivel():
+            with pytest.raises(RuntimeError):          # sem MathSAT a opção recusa-se, não devolve lixo
+                itp_mathsat(A, B)
+            return
+        C = itp_mathsat(A, B)
+        assert {str(v) for v in free_vars(C)} <= {"y"}
+        assert unsat(A, z3.Not(C)) and unsat(C, B)
+        with pytest.raises(RuntimeError):              # A ∧ B satisfazível: não há interpolante
+            itp_mathsat(x > 0, x < 5)
+
+    def test_model_checking_com_mathsat(self):
+        if not mathsat_disponivel():
+            pytest.skip("o MathSAT não está instalado")
+        sf = sistemas()["Saltos +3/−2, E: x = 7 (inseguro)"]()
+        veredicto, (n, m), _ = model_check(sf, itp_mathsat)
+        assert veredicto == "unsafe" and n + m == 4
+        sf = sistemas()["Euclides, E: a ≤ 0 ∨ b ≤ 0 (seguro)"]()
+        assert model_check(sf, itp_mathsat, max_iter=4)[0] in ("safe", "unknown")
 
 
 if __name__ == "__main__":

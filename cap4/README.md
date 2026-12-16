@@ -2,6 +2,13 @@
 
 Notebooks [marimo](https://marimo.io) com os algoritmos e exemplos do Capítulo 4.
 Dependências: `marimo`, `z3-solver`, `pytest` (testes) e `pysmt` (opcional, para uma célula do primeiro notebook).
+
+**MathSAT (opcional).** Os notebooks que calculam interpolantes de Craig (`cap4_1_interpolantes_invariantes`,
+`cap4_1_mc_interpolantes` e `cap4_3_chc_exemplos`) verificam, com `mathsat_disponivel()`, se a máquina tem o MathSAT
+acessível através do PySMT. Se tiver, aparece a opção *MathSAT (refutação)*, que calcula o interpolante a partir da
+prova por refutação de $A\land B$ (`itp_mathsat`, `interpolate_mathsat`) em alternativa ao cálculo via CHCs; se não
+tiver, os notebooks funcionam como antes e dizem que o MathSAT não foi encontrado. Instala-se com
+`pip install pysmt` seguido de `pysmt-install --msat`.
 Cada parte lista o material relevante para o respetivo texto, para que se possa estudar uma parte de cada vez; por isso alguns notebooks aparecem em mais do que uma parte.
 
 ## Organização: código reutilizável marimo
@@ -30,11 +37,11 @@ Os *backends* também se importam uns aos outros: `cap4_1_mc_heuristica_backend.
 |---|---|---|
 | `barqueiro` | 13 | `TestBarqueiro` (5 testes) |
 | `cap4_1_acessibilidade` | 6 | `TestAcessibilidade` (7 testes) |
-| `cap4_1_interpolantes_invariantes` | 12 | `TestInterpolantes` (6 testes) |
+| `cap4_1_interpolantes_invariantes` | 14 | `TestInterpolantes` (7 testes) |
 | `cap4_1_mc_heuristica` | 6 | `TestHeuristica` (6 testes) |
-| `cap4_1_mc_interpolantes` | 12 | `TestModelCheckingInterpolantes` (7 testes) |
+| `cap4_1_mc_interpolantes` | 14 | `TestModelCheckingInterpolantes` (9 testes) |
 | `cap4_1_notacao_sat` | 8 | `TestNotacaoSAT` (6 testes) |
-| `cap4_3_chc_exemplos` | 7 | `TestCHCExemplos` (6 testes) |
+| `cap4_3_chc_exemplos` | 9 | `TestCHCExemplos` (7 testes) |
 | `cap4_3_chc_transformadores` | 13 | `TestTransformadores` (7 testes) |
 | `chc_multiplicacao_bv6` | 8 | `TestMultiplicacaoBV6` (7 testes) |
 | `chc_multiplicacao_overflow_a_priori` | 6 | `TestMultiplicacaoOverflow` (4 testes) |

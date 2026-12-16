@@ -9,7 +9,12 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 with app.setup:
+    import pytest
     import z3
+    try:                                # o PySMT (e, através dele, o MathSAT) é opcional
+        import pysmt.shortcuts as pysmt
+    except Exception:
+        pysmt = None
 
 
 @app.function
@@ -98,6 +103,37 @@ def itp_spacer(A, B, timeout=10_000):
     C = s.model().eval(C)
     # o modelo pode trazer quantificadores (∃k · …); elimina-se para simplificar os testes seguintes
     return sem_quantificadores(C) if "Exists" in str(C) or "ForAll" in str(C) else C
+
+
+@app.function
+def mathsat_disponivel():
+    """Esta máquina tem o MathSAT instalado e acessível através do PySMT?
+    (Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.)"""
+    if pysmt is None:
+        return False
+    try:
+        return "msat" in pysmt.get_env().factory.all_solvers()
+    except Exception:
+        return False
+
+
+@app.function
+def itp_mathsat(A, B):
+    """Interpolante de Craig calculado pelo MathSAT, que o extrai da prova por refutação de A ∧ B.
+    É a alternativa ao cálculo via CHC's de `itp_spacer`; só funciona se `mathsat_disponivel()`.
+
+    As fórmulas Z3 são convertidas para o PySMT (e o resultado de volta) pelo conversor do solver z3 do PySMT."""
+    if not mathsat_disponivel():
+        raise RuntimeError("o MathSAT não está instalado nesta máquina")
+    with pysmt.Solver(name="z3") as ponte:
+        conv = ponte.converter
+        try:
+            C = pysmt.binary_interpolant(conv.back(A), conv.back(B), solver_name="msat")
+        except Exception as e:
+            raise RuntimeError(f"o MathSAT não calculou o interpolante: {e}")
+        if C is None:
+            raise RuntimeError("A ∧ B é satisfazível: não existe interpolante")
+        return z3.simplify(conv.convert(C))
 
 
 @app.function
@@ -191,6 +227,20 @@ class TestInterpolantes:
         assert unsat(sf.U(1), Y1["x"] != 5)
         assert unsat(sf.R(2), iguais(X2, Y0), sf.U(0))
         assert unsat(subst(X2["x"] > 0, X2, Y0) != (Y0["x"] > 0))
+
+    def test_mathsat(self):
+        x, y, z = z3.Ints("x y z")
+        A, B = z3.And(x > 0, y == x + 1), z3.And(y < 0, z == y)
+        assert mathsat_disponivel() in (True, False)
+        if not mathsat_disponivel():
+            with pytest.raises(RuntimeError):          # sem MathSAT a opção recusa-se, não devolve lixo
+                itp_mathsat(A, B)
+            return
+        C = itp_mathsat(A, B)
+        assert {str(v) for v in free_vars(C)} <= {"y"}
+        assert unsat(A, z3.Not(C)) and unsat(C, B)
+        with pytest.raises(RuntimeError):              # A ∧ B satisfazível: não há interpolante
+            itp_mathsat(x > 0, x < 5)
 
 
 if __name__ == "__main__":

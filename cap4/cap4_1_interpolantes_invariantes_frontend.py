@@ -7,7 +7,8 @@ with app.setup:
     import marimo as mo
     import z3
     from cap4_1_interpolantes_invariantes_backend import (
-        SFOTS, iguais, itp_forte, itp_fraco, itp_spacer, subst, unsat, verifica_itp,
+        SFOTS, iguais, itp_forte, itp_fraco, itp_mathsat, itp_spacer, mathsat_disponivel, subst, unsat,
+        verifica_itp,
     )
 
 
@@ -43,6 +44,10 @@ def _():
     | **mais forte** | $C_\bot\equiv\exists x\cdot A(x,w)$ | todo o interpolante $C$ verifica $C_\bot\to C$ |
     | **mais fraco** | $C_\top\equiv\neg\exists y\cdot B(w,y)$ | todo o interpolante $C$ verifica $C\to C_\top$ |
     | **Spacer (CHC)** | um modelo de $A\to\mathit{Itp}(w)$, $\;\mathit{Itp}(w)\land B\to\bot$ | qualquer um entre os dois |
+    | **MathSAT (refutação)** | extraído pelo MathSAT da prova por refutação de $A\land B$ | qualquer um entre os dois |
+
+    O método do MathSAT é opcional: o notebook verifica se o MathSAT está instalado (através do PySMT) e só nesse
+    caso o acrescenta à lista, como alternativa ao cálculo via CHCs.
     """)
     return
 
@@ -50,6 +55,10 @@ def _():
 @app.cell
 def _():
     INTERPOLANTES = {"mais forte (∃ de A)": itp_forte, "mais fraco (¬∃ de B)": itp_fraco, "Spacer (CHC)": itp_spacer}
+    if mathsat_disponivel():            # só há esta opção se a máquina tiver o MathSAT
+        INTERPOLANTES["MathSAT (refutação)"] = itp_mathsat
+    mo.md("**MathSAT:** instalado nesta máquina; a opção *MathSAT (refutação)* foi acrescentada aos métodos." if mathsat_disponivel() else
+          "**MathSAT:** não foi encontrado nesta máquina, por isso a opção não aparece. Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.")
     return (INTERPOLANTES,)
 
 

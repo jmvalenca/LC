@@ -9,7 +9,12 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 with app.setup:
+    import pytest
     import z3
+    try:                                # o PySMT (e, através dele, o MathSAT) é opcional
+        import pysmt.shortcuts as pysmt
+    except Exception:
+        pysmt = None
 
 
 @app.function
@@ -118,6 +123,35 @@ def interpolate(A, B, timeout=10_000):
     return r, (solver.model().eval(C) if r == z3.sat else None)
 
 
+@app.function
+def mathsat_disponivel():
+    """Esta máquina tem o MathSAT instalado e acessível através do PySMT?
+    (Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.)"""
+    if pysmt is None:
+        return False
+    try:
+        return "msat" in pysmt.get_env().factory.all_solvers()
+    except Exception:
+        return False
+
+
+@app.function
+def interpolate_mathsat(A, B):
+    """Interpolação de Craig binária pelo MathSAT (extraída da refutação de A ∧ B), em alternativa a `interpolate`.
+
+    Devolve um par com a mesma convenção de `interpolate`: (sat, C) se existe interpolante, (unsat, None) se
+    A ∧ B é satisfazível e (unknown, None) se o MathSAT não está instalado ou não conseguiu responder."""
+    if not mathsat_disponivel():
+        return z3.unknown, None
+    with pysmt.Solver(name="z3") as ponte:
+        conv = ponte.converter
+        try:
+            C = pysmt.binary_interpolant(conv.back(A), conv.back(B), solver_name="msat")
+        except Exception:
+            return z3.unknown, None
+        return (z3.unsat, None) if C is None else (z3.sat, z3.simplify(conv.convert(C)))
+
+
 @app.class_definition
 class TestCHCExemplos:
     """Testes pytest: `pytest cap4_3_chc_exemplos_backend.py`."""
@@ -170,6 +204,19 @@ class TestCHCExemplos:
         assert valida(z3.Implies(A, C)) and valida(z3.Not(z3.And(C, B)))
         r, C = interpolate(y > 0, y > 1)                                      # A ∧ B é sat
         assert r == z3.unsat and C is None
+
+    def test_interpolacao_com_mathsat(self):
+        x, y, z = z3.Ints("x y z")
+        A, B = z3.And(x > 0, y == x + 1), z3.And(y < 0, z == y)
+        assert mathsat_disponivel() in (True, False)
+        r, C = interpolate_mathsat(A, B)
+        if not mathsat_disponivel():
+            assert (r, C) == (z3.unknown, None)        # sem MathSAT a alternativa não responde
+            return
+        assert r == z3.sat
+        assert {str(v) for v in free_vars(C)} <= {"y"}
+        assert valida(z3.Implies(A, C)) and valida(z3.Not(z3.And(C, B)))
+        assert interpolate_mathsat(y > 0, y > 1) == (z3.unsat, None)
 
 
 if __name__ == "__main__":
