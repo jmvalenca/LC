@@ -2,7 +2,14 @@
 
 Notebooks [marimo](https://marimo.io) com os algoritmos e exemplos do Capítulo 4.
 Dependências: `marimo`, `z3-solver`, `pytest` (testes) e `pysmt` (opcional, para uma célula do primeiro notebook).
-Cada parte lista o material relevante para o respetivo texto, para que se possa estudar uma parte de cada vez; por isso alguns notebooks aparecem em mais do que uma parte.
+
+**MathSAT (opcional).** Os notebooks que calculam interpolantes de Craig (`cap4_1_interpolantes_invariantes`,
+`cap4_1_mc_interpolantes` e `cap4_3_chc_exemplos`) procuram, com `mathsat_disponivel()`, o executável `mathsat` na
+máquina: primeiro o ficheiro indicado na variável de ambiente `MATHSAT`, depois um `mathsat` na `PATH`. Se existir,
+aparece a opção *MathSAT (refutação)*, que calcula o interpolante a partir da prova por refutação de $A\land B$
+(`itp_mathsat`, `interpolate_mathsat`) em alternativa ao cálculo via CHCs; se não existir, os notebooks funcionam como
+antes e dizem que o MathSAT não foi encontrado. O executável é chamado diretamente, com um guião SMT-LIB 2: basta
+descarregá-lo de <https://mathsat.fbk.eu>, sem PySMT nem `pysmt-install --msat`.
 
 ## Organização: código reutilizável marimo
 
@@ -30,11 +37,11 @@ Os *backends* também se importam uns aos outros: `cap4_1_mc_heuristica_backend.
 |---|---|---|
 | `barqueiro` | 13 | `TestBarqueiro` (5 testes) |
 | `cap4_1_acessibilidade` | 6 | `TestAcessibilidade` (7 testes) |
-| `cap4_1_interpolantes_invariantes` | 12 | `TestInterpolantes` (6 testes) |
+| `cap4_1_interpolantes_invariantes` | 16 | `TestInterpolantes` (9 testes) |
 | `cap4_1_mc_heuristica` | 6 | `TestHeuristica` (6 testes) |
-| `cap4_1_mc_interpolantes` | 12 | `TestModelCheckingInterpolantes` (7 testes) |
+| `cap4_1_mc_interpolantes` | 16 | `TestModelCheckingInterpolantes` (11 testes) |
 | `cap4_1_notacao_sat` | 8 | `TestNotacaoSAT` (6 testes) |
-| `cap4_3_chc_exemplos` | 7 | `TestCHCExemplos` (6 testes) |
+| `cap4_3_chc_exemplos` | 11 | `TestCHCExemplos` (9 testes) |
 | `cap4_3_chc_transformadores` | 13 | `TestTransformadores` (7 testes) |
 | `chc_multiplicacao_bv6` | 8 | `TestMultiplicacaoBV6` (7 testes) |
 | `chc_multiplicacao_overflow_a_priori` | 6 | `TestMultiplicacaoOverflow` (4 testes) |

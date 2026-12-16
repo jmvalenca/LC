@@ -6,7 +6,9 @@ app = marimo.App(width="medium")
 with app.setup:
     import marimo as mo
     import z3
-    from cap4_1_mc_interpolantes_backend import interpolantes, model_check, sistemas, unsat
+    from cap4_1_mc_interpolantes_backend import (
+        interpolantes, mathsat_disponivel, model_check, sistemas, unsat,
+    )
 
 
 @app.cell(hide_code=True)
@@ -46,7 +48,9 @@ def _():
 
 @app.cell
 def _():
-    INTERPOLANTES = interpolantes()
+    INTERPOLANTES = interpolantes()     # inclui "MathSAT (refutação)" se a máquina tiver o MathSAT
+    mo.md("**MathSAT:** executável encontrado nesta máquina; a opção *MathSAT (refutação)* foi acrescentada aos métodos." if mathsat_disponivel() else
+          "**MathSAT:** não foi encontrado nesta máquina, por isso a opção não aparece. Basta pôr o executável `mathsat` (de mathsat.fbk.eu) na PATH ou indicar o caminho na variável de ambiente `MATHSAT`.")
     return (INTERPOLANTES,)
 
 
@@ -146,9 +150,12 @@ def _():
       estados acessíveis; termina quando este estabiliza;
     * o **mais fraco** é a negação dos estados que atingem $E$ em exatamente $m$ passos; com $m=0$ é $\neg E$, que
       é invariante sempre que $E$ é "fechado para trás" (por exemplo no relógio com $E\equiv h>11\lor h<0$);
-    * o **Spacer** devolve um interpolante intermédio, normalmente mais compacto.
+    * o **Spacer** devolve um interpolante intermédio, normalmente mais compacto;
+    * o **MathSAT**, quando está instalado, extrai o interpolante da prova por refutação de $A\land B$, sem passar
+      por CHCs. É também um interpolante intermédio, em geral diferente do do Spacer.
 
-    A tabela seguinte corre todos os sistemas com os três métodos (estratégia alternada, 16 iterações, 14 no majorante).
+    A tabela seguinte corre todos os sistemas com todos os métodos disponíveis (estratégia alternada, 16 iterações,
+    14 no majorante).
     """)
     return
 
@@ -170,10 +177,11 @@ def _(INTERPOLANTES, SISTEMAS, tudo_ui):
             try:
                 _v, _c, _r = model_check(_mk(), _f, "alternada", 16, 14)
                 _cel.append(f"{_v} ({len(_r)} passos)")
-            except RuntimeError as _e:
+            except Exception as _e:
                 _cel.append(f"erro: {_e}")
         _lin.append(f"| {_nome} | " + " | ".join(_cel) + " |")
-    mo.md("| SFOTS | " + " | ".join(INTERPOLANTES) + " |\n|---|---|---|---|\n" + "\n".join(_lin))
+    mo.md("| SFOTS | " + " | ".join(INTERPOLANTES) + " |\n|---" + "|---" * len(INTERPOLANTES) + "|\n"
+          + "\n".join(_lin))
     return
 
 

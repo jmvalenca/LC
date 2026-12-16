@@ -6,7 +6,9 @@ app = marimo.App(width="medium")
 with app.setup:
     import marimo as mo
     import z3
-    from cap4_3_chc_exemplos_backend import interpolate, invariante, tabela_chcs, valida
+    from cap4_3_chc_exemplos_backend import (
+        interpolate, interpolate_mathsat, invariante, mathsat_disponivel, tabela_chcs, valida,
+    )
 
 
 @app.cell(hide_code=True)
@@ -262,17 +264,25 @@ def _():
         },
         value="do texto: x < a < y  e  y < b < x", label="exemplo",
     )
-    exC_ui
-    return (exC_ui,)
+    # o MathSAT só é oferecido se estiver instalado nesta máquina
+    _metodos = ["CHC (Spacer)"] + (["MathSAT (refutação)"] if mathsat_disponivel() else [])
+    metC_ui = mo.ui.radio(options=_metodos, value="CHC (Spacer)", label="método")
+    mo.vstack([
+        exC_ui, metC_ui,
+        mo.md("" if mathsat_disponivel() else "_O MathSAT não foi encontrado nesta máquina, por isso a opção não aparece. Basta pôr o executável `mathsat` (de mathsat.fbk.eu) na PATH ou indicar o caminho na variável de ambiente `MATHSAT`._"),
+    ])
+    return exC_ui, metC_ui
 
 
 @app.cell
-def _(exC_ui):
+def _(exC_ui, metC_ui):
     _f = z3.Function("f", z3.IntSort(), z3.IntSort())
     _amb = {k: getattr(z3, k) for k in ("And", "Or", "Not", "Implies")}
     _amb.update({v: z3.Int(v) for v in "a b x y w".split()}, f=_f)
     _A, _B = (eval(t, _amb) for t in exC_ui.value)
-    _r, _C = interpolate(_A, _B)
+    _com_mathsat = metC_ui.value.startswith("MathSAT")
+    _r, _C = interpolate_mathsat(_A, _B) if _com_mathsat else interpolate(_A, _B)
+    _nome = "interpolate_mathsat" if _com_mathsat else "interpolate"
     _elim = ""
     if _C is not None and z3.is_quantifier(_C) or (_C is not None and "Exists" in str(_C)):
         _g = z3.Goal()
@@ -281,7 +291,7 @@ def _(exC_ui):
     mo.md(f"""
     $A$ = `{_A}` $\\qquad$ $B$ = `{_B}`
 
-    `interpolate(A, B)` = **({_r}, `{_C}`)**{_elim}
+    `{_nome}(A, B)` = **({_r}, `{_C}`)**{_elim}
     """)
     return
 
@@ -295,7 +305,10 @@ def _():
       $\exists k\cdot x<k\land k<y$, que em inteiros equivale a $y-x\ge 2$;
     * se algum dos *inputs* contém funções **não interpretadas**, o resultado é quase sempre `unknown`;
     * se $A\land B$ é satisfazível não há interpolante e o Spacer responde `unsat`
-      (as duas CHCs são incompatíveis).
+      (as duas CHCs são incompatíveis);
+    * em alternativa às CHCs, o **MathSAT** extrai o interpolante da prova por refutação de $A\land B$ e não
+      introduz quantificadores. A opção só aparece se o MathSAT estiver instalado; `interpolate_mathsat` usa a
+      mesma convenção de resultado (`sat` com o interpolante, `unsat` se $A\land B$ é satisfazível).
     """)
     return
 
