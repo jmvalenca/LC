@@ -7,7 +7,9 @@ with app.setup:
     import marimo as mo
     import networkx as nx
     import matplotlib.pyplot as plt
-    from cap3_fsm_btl_backend import FSM, btl, mostra_traco, valida
+    from cap3_fsm_btl_backend import (
+        FSM, btl, equitativo, mostra_traco, valida, valida_equitativa,
+    )
 
 
 @app.cell(hide_code=True)
@@ -252,6 +254,69 @@ def _(ex_ui, f_ui, formulas, fsmA, fsmB):
     _linhas = [f"| `{mostra_traco(t)}` | {'✅' if btl(_fsm, t, _phi)[0] else '❌'} |"
                for t in _fsm.tracos()]
     mo.md(f"| traço | α ⊨ {f_ui.value} |\n|---|---|\n" + "\n".join(_linhas))
+    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Equidade (*fairness*)
+
+    O contra-exemplo a `F stop` no Exemplo (A), o traço $(s_0\to s_2)^\omega$, passa infinitas vezes por $s_2$,
+    onde a transição $s_2\to s_1$ está disponível, e nunca a toma. Uma **hipótese de equidade** exclui os traços
+    deste género: a propriedade só tem de valer nos traços *equitativos*.
+
+    Num traço limitado $\langle s_0,\dots,s_{n-1}\rangle$ com laço para a posição $k$, os estados visitados
+    infinitas vezes são os do laço, $L=\{s_k,\dots,s_{n-1}\}$, e as transições tomadas infinitas vezes são as do laço.
+    Uma transição $(s,t)\in\delta$ está *disponível* no estado $s$.
+
+    * **Equidade forte:** toda a transição disponível infinitas vezes é tomada infinitas vezes; isto é,
+      se $s\in L$ então $(s,t)$ é uma transição do laço.
+    * **Equidade fraca:** toda a transição *continuamente* disponível a partir de certo ponto é tomada infinitas
+      vezes. Como $(s,t)$ só está disponível em $s$, isto só restringe os laços com um único estado, $L=\{s\}$.
+
+    A equidade forte implica a fraca. Em termos da lógica temporal, a equidade forte de uma transição é
+    $G\,F\,\mathit{disponível}\to G\,F\,\mathit{tomada}$ e a fraca é $F\,G\,\mathit{disponível}\to G\,F\,\mathit{tomada}$;
+    a BTL deste notebook só tem *labels* nos estados, por isso a hipótese é aqui verificada diretamente sobre o laço.
+
+    No Exemplo (A), $(s_0\to s_2)^\omega$ é fracamente equitativo (a transição $s_2\to s_1$ deixa de estar disponível
+    sempre que o traço está em $s_0$) mas não é fortemente equitativo. Sob equidade forte, `F stop` só falha nos
+    traços que param em $s_4$, que é o erro do programa e não um artefacto da FSM.
+
+    **Limites.** O universo continua a ser o dos traços limitados enumerados por `tracos()`, que não repetem estados.
+    Numa FSM em que um estado do laço pertence a vários ciclos, os traços fortemente equitativos têm de repetir
+    estados e ficam fora deste universo. Além disso, a equidade é uma hipótese sobre as escolhas, não sobre os dados:
+    no Exemplo (A) o laço $s_0\rightleftarrows s_2$ abstrai um contador que decresce, e a explicação fiel de porque
+    é que o programa termina é a do Exemplo (B), com o estado completo.
+    """)
+    return
+
+
+@app.cell
+def _(formulas):
+    feq_ui = mo.ui.dropdown(options=list(formulas), value="F stop", label="fórmula")
+    exeq_ui = mo.ui.radio(options=["Exemplo (A)", "Exemplo (B)"], value="Exemplo (A)")
+    mo.hstack([feq_ui, exeq_ui])
+    return exeq_ui, feq_ui
+
+
+@app.cell
+def _(exeq_ui, feq_ui, formulas, fsmA, fsmB):
+    _fsm = fsmA if exeq_ui.value == "Exemplo (A)" else fsmB
+    _phi = formulas[feq_ui.value]
+    _sim = lambda b: "✅" if b else "❌"
+    _linhas = [f"| `{mostra_traco(t)}` | {_sim(equitativo(_fsm, t, 'fraca'))} | {_sim(equitativo(_fsm, t, 'forte'))} "
+               f"| {_sim(btl(_fsm, t, _phi)[0])} |" for t in _fsm.tracos()]
+    _ok, _ = valida(_fsm, _phi)
+    _ok_fraca, _, _exc_fraca = valida_equitativa(_fsm, _phi, "fraca")
+    _ok_forte, _, _exc_forte = valida_equitativa(_fsm, _phi, "forte")
+    mo.md(
+        f"| hipótese | Σ ⊨ {feq_ui.value} ? | traços excluídos |\n|---|---|---|\n"
+        f"| nenhuma | `{_ok}` | 0 |\n"
+        f"| equidade fraca | `{_ok_fraca}` | {len(_exc_fraca)} |\n"
+        f"| equidade forte | `{_ok_forte}` | {len(_exc_forte)} |\n\n"
+        f"| traço | fracamente equitativo | fortemente equitativo | α ⊨ {feq_ui.value} |\n|---|---|---|---|\n"
+        + "\n".join(_linhas))
     return
 
 

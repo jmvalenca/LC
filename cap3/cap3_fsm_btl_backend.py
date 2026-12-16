@@ -128,6 +128,49 @@ def mostra_traco(t):
     return f"{' → '.join(map(str, pref[:k]))}{' → ' if k else ''}({' → '.join(map(str, pref[k:]))})^ω"
 
 
+@app.function
+def transicoes_recorrentes(fsm, traco):
+    """Transições tomadas infinitas vezes no traço (prefixo, k): as do laço s_k → … → s_{n-1} → s_k.
+    Num traço finito (o último estado não tem sucessores) o conjunto é vazio."""
+    pref, k = traco
+    n = len(pref)
+    return {(pref[i], pref[i + 1] if i < n - 1 else pref[k]) for i in range(k, n)} & fsm.delta
+
+
+@app.function
+def equitativo(fsm, traco, tipo="forte"):
+    """O traço (prefixo, k) cumpre a hipótese de equidade (fairness) sobre as transições?
+
+    "forte": toda a transição disponível infinitas vezes (a origem está no laço) é tomada infinitas vezes.
+    "fraca": toda a transição continuamente disponível a partir de certo ponto é tomada infinitas vezes;
+             uma transição (s, t) só está disponível em s, logo só restringe os laços com o único estado s.
+    A equidade forte implica a fraca."""
+    if tipo not in ("fraca", "forte"):
+        raise ValueError(tipo)
+    pref, k = traco
+    laco = set(pref[k:])
+    if tipo == "forte":
+        exigidas = {(s, t) for (s, t) in fsm.delta if s in laco}
+    else:
+        exigidas = {(s, t) for (s, t) in fsm.delta if laco == {s}}
+    return exigidas <= transicoes_recorrentes(fsm, traco)
+
+
+@app.function
+def valida_equitativa(fsm, phi, tipo="forte"):
+    """Σ ⊨ φ sob equidade: φ é válida na posição 0 de todos os traços 'rooted' equitativos.
+    Devolve (válida?, contra-exemplos equitativos, traços excluídos por não serem equitativos).
+
+    O universo é o de `valida`: os traços limitados de `fsm.tracos()`, que não repetem estados. Numa FSM
+    em que um estado do laço pertence a vários ciclos, os traços fortemente equitativos têm de repetir
+    estados e ficam fora deste universo."""
+    tracos = fsm.tracos()
+    justos = [t for t in tracos if equitativo(fsm, t, tipo)]
+    excluidos = [t for t in tracos if t not in justos]
+    contra = [t for t in justos if not btl(fsm, t, phi)[0]]
+    return (not contra), contra, excluidos
+
+
 @app.class_definition
 class TestFSM:
     """Testes pytest: `pytest cap3_fsm_btl_backend.py`."""
@@ -179,6 +222,50 @@ class TestFSM:
     def test_mostra_traco(self):
         assert mostra_traco(((0, 1, 2), 1)) == "0 → (1 → 2)^ω"
         assert mostra_traco(((0, 1), 0)) == "(0 → 1)^ω"
+
+    @staticmethod
+    def exemplo_A():
+        Q = ["s0", "s1", "s2", "s3", "s4"]
+        return FSM(Q, {"s0", "s1"},
+                   {("s0", "s2"), ("s2", "s0"), ("s2", "s1"), ("s1", "s3"), ("s1", "s4")},
+                   label={s: ({"stop"} if s == "s3" else {"start"}) for s in Q}, E={"s4"})
+
+    def test_transicoes_recorrentes(self):
+        m = self.exemplo_A()
+        assert transicoes_recorrentes(m, (("s0", "s2"), 0)) == {("s0", "s2"), ("s2", "s0")}
+        assert transicoes_recorrentes(m, (("s0", "s2", "s1", "s3"), 3)) == set()     # traço finito
+
+    def test_equidade(self):
+        m = self.exemplo_A()
+        laco = (("s0", "s2"), 0)
+        # s2 → s1 está disponível infinitas vezes e nunca é tomada; mas não está continuamente disponível
+        assert not equitativo(m, laco, "forte") and equitativo(m, laco, "fraca")
+        assert equitativo(m, (("s0", "s2", "s1", "s3"), 3), "forte")
+        # laço de um só estado com uma saída que nunca é tomada: nem fracamente equitativo
+        sai = FSM(["a", "b"], {"a"}, {("a", "a"), ("a", "b")})
+        assert not equitativo(sai, (("a",), 0), "fraca") and not equitativo(sai, (("a",), 0), "forte")
+        assert equitativo(sai, (("a", "b"), 1), "fraca") and equitativo(sai, (("a", "b"), 1), "forte")
+        # a equidade forte implica a fraca
+        for fsm in (m, sai, self.fsm()):
+            assert all(equitativo(fsm, t, "fraca") for t in fsm.tracos() if equitativo(fsm, t, "forte"))
+        with pytest.raises(ValueError):
+            equitativo(m, laco, "outra")
+
+    def test_valida_equitativa(self):
+        m = self.exemplo_A()
+        F_stop = ("F", ("p", "stop"))
+        laco = (("s0", "s2"), 0)
+        assert laco in valida(m, F_stop)[1]
+        ok, contra, excluidos = valida_equitativa(m, F_stop, "fraca")
+        assert not ok and laco in contra and excluidos == []
+        ok, contra, excluidos = valida_equitativa(m, F_stop, "forte")
+        # sob equidade forte só sobram os traços que param em s4 (o erro do programa)
+        assert not ok and excluidos == [laco]
+        assert sorted(t[0] for t in contra) == [("s0", "s2", "s1", "s4"), ("s1", "s4")]
+        # sem a transição para s4, F stop passa a ser válida sob equidade forte, e só sob essa
+        sem_erro = FSM(m.Q, m.I, m.delta - {("s1", "s4")}, label=m.label)
+        assert valida_equitativa(sem_erro, F_stop, "forte")[0]
+        assert not valida_equitativa(sem_erro, F_stop, "fraca")[0] and not valida(sem_erro, F_stop)[0]
 
 
 if __name__ == "__main__":

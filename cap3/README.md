@@ -34,14 +34,14 @@ segundo o princípio do [código reutilizável do marimo](https://docs.marimo.io
 |---|---|---|
 | `cap3_centroide` | 10 | `TestCentroide` (6 testes) |
 | `cap3_fots_bmc` | 10 | `TestFotsBmc` (7 testes) |
-| `cap3_fsm_btl` | 4 | `TestFSM` (7 testes) |
+| `cap3_fsm_btl` | 7 | `TestFSM` (10 testes) |
 | `cap3_inducao` | 11 | `TestInducao` (5 testes) |
 | `cap3_lookahead` | 10 | `TestLookAhead` (5 testes) |
 | `cap3_sfots` | 11 | `TestSFOTS` (6 testes) |
 
 ### 1.ª parte
 - `cap3_centroide_{backend,frontend}.py` — problema do centróide: Z3 com `IntVector` e pseudo-otimização, `Optimize`, e PySMT com `BitVec` (comparação de *solvers*)
-- `cap3_fsm_btl_{backend,frontend}.py` — FSM, LFSM e ETS explícitas: fecho $\delta^*$, traços limitados $(n,k)$, estados acessíveis/inseguros, avaliador da BTL; Exemplos (A) e (B)
+- `cap3_fsm_btl_{backend,frontend}.py` — FSM, LFSM e ETS explícitas: fecho $\delta^*$, traços limitados $(n,k)$, estados acessíveis/inseguros, avaliador da BTL; Exemplos (A) e (B); hipóteses de equidade (*fairness*) fraca e forte sobre as transições (`equitativo`, `valida_equitativa`)
 
 ### 2.ª parte
 - `cap3_fots_bmc_{backend,frontend}.py` — FOTS em Z3, codificação da BTL em traços limitados e *Bounded Model Checking*; Exemplos (C) e (D)

@@ -58,7 +58,7 @@ O `README.md` de cada pasta traduz estes princípios para os notebooks do capít
 ### [`cap3/`](cap3/) — Capítulo 3: *Satisfiability Modulo Theories*
 1.ª parte:
 - `cap3_centroide_{backend,frontend}.py` — problema do centróide (Z3 `IntVector`, `Optimize` e PySMT `BitVec`)
-- `cap3_fsm_btl_{backend,frontend}.py` — FSM, LFSM, ETS e *Bounded Temporal Logic*; Exemplos (A) e (B)
+- `cap3_fsm_btl_{backend,frontend}.py` — FSM, LFSM, ETS e *Bounded Temporal Logic*; Exemplos (A) e (B); equidade (*fairness*)
 
 2.ª parte:
 - `cap3_fots_bmc_{backend,frontend}.py` — FOTS e *Bounded Model Checking*; Exemplos (C) e (D)
