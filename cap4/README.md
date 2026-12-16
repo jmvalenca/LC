@@ -38,6 +38,7 @@ Os *backends* também se importam uns aos outros: `cap4_1_mc_heuristica_backend.
 | `cap4_3_chc_transformadores` | 13 | `TestTransformadores` (7 testes) |
 | `chc_multiplicacao_bv6` | 8 | `TestMultiplicacaoBV6` (7 testes) |
 | `chc_multiplicacao_overflow_a_priori` | 6 | `TestMultiplicacaoOverflow` (4 testes) |
+| `pdr_bv` | 13 | `TestPDRBV` (12 testes) |
 | `pdr_lia` | 10 | `TestPDR` (7 testes) |
 
 ### 1.ª parte — SAT *model-checking*, interpolantes e invariantes
@@ -53,6 +54,7 @@ Os *backends* também se importam uns aos outros: `cap4_1_mc_heuristica_backend.
 - `chc_multiplicacao_bv6_{backend,frontend}.py` — idem, com `BitVec` de 6 bits (o Spacer esgota o limite de tempo)
 - `CHC_multiplicacao.xlsx` — folha de cálculo com o resumo dos resultados do exemplo da multiplicação
 - `pdr_lia_{backend,frontend}.py` — o algoritmo PDR: frames, obrigações de prova, bloqueio de cubos e propagação; o texto apresenta o PDR proposicional, o notebook generaliza-o a inteiros (LIA) sobre CHCs
+- `pdr_bv_{backend,frontend}.py` — o mesmo PDR para variáveis booleanas e *bit-vectors*, o caso proposicional do texto: cubos e lemas ao nível do *bit*, levantamento (*lifting*) dos predecessores por núcleos de insatisfazibilidade (o análogo do MBP), generalização dos lemas, propagação; sete exemplos e uma tabela que compara o custo das otimizações
 
 O exemplo B ($\Sigma$-Protocol) não tem notebook.
 
@@ -64,6 +66,7 @@ O exemplo B ($\Sigma$-Protocol) não tem notebook.
 - `chc_multiplicacao_bv6_{backend,frontend}.py` — idem, com `BitVec` de 6 bits
 - `CHC_multiplicacao.xlsx` — tabela de apoio ao exemplo da multiplicação
 - `pdr_lia_{backend,frontend}.py` — um PDR didático sobre CHCs com aritmética linear de inteiros
+- `pdr_bv_{backend,frontend}.py` — o PDR didático correspondente para booleanos e *bit-vectors*
 
 Para abrir um notebook e correr os testes:
 

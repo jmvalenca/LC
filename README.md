@@ -81,6 +81,7 @@ Cada parte lista o material relevante para o respetivo texto (alguns notebooks r
 - `chc_multiplicacao_bv6_{backend,frontend}.py` — idem, com `BitVec` de 6 bits
 - `CHC_multiplicacao.xlsx` — folha de cálculo com o resumo dos resultados do exemplo da multiplicação
 - `pdr_lia_{backend,frontend}.py` — o algoritmo PDR (frames, obrigações de prova, bloqueio e propagação), aqui generalizado a inteiros
+- `pdr_bv_{backend,frontend}.py` — o mesmo PDR para booleanos e *bit-vectors* (o caso proposicional do texto), com levantamento dos predecessores e generalização ao nível do *bit*
 
 O exemplo B ($\Sigma$-Protocol) não tem notebook.
 
@@ -90,6 +91,7 @@ O exemplo B ($\Sigma$-Protocol) não tem notebook.
 - `chc_multiplicacao_overflow_a_priori_{backend,frontend}.py`, `chc_multiplicacao_bv6_{backend,frontend}.py`, `CHC_multiplicacao.xlsx` — CHCs e CFAs: verificação de um modelo candidato
 - `barqueiro_{backend,frontend}.py` — o problema do barqueiro (lobo, cordeiro e couve): BMC e alcançabilidade com CHCs (Spacer)
 - `pdr_lia_{backend,frontend}.py` — um PDR didático sobre CHCs com aritmética linear de inteiros
+- `pdr_bv_{backend,frontend}.py` — o PDR didático correspondente para booleanos e *bit-vectors*
 
 ### [`cap5/`](cap5/) — Capítulo 5: Sistemas Híbridos
 - `cap5_discretizacao_{backend,frontend}.py` — discretização das transições contínuas (formas 1–4)
