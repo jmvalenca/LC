@@ -46,7 +46,7 @@ def _():
     | **Spacer (CHC)** | um modelo de $A\to\mathit{Itp}(w)$, $\;\mathit{Itp}(w)\land B\to\bot$ | qualquer um entre os dois |
     | **MathSAT (refutação)** | extraído pelo MathSAT da prova por refutação de $A\land B$ | qualquer um entre os dois |
 
-    O método do MathSAT é opcional: o notebook verifica se o MathSAT está instalado (através do PySMT) e só nesse
+    O método do MathSAT é opcional: o notebook procura o executável `mathsat` na máquina e só nesse
     caso o acrescenta à lista, como alternativa ao cálculo via CHCs.
     """)
     return
@@ -57,8 +57,8 @@ def _():
     INTERPOLANTES = {"mais forte (∃ de A)": itp_forte, "mais fraco (¬∃ de B)": itp_fraco, "Spacer (CHC)": itp_spacer}
     if mathsat_disponivel():            # só há esta opção se a máquina tiver o MathSAT
         INTERPOLANTES["MathSAT (refutação)"] = itp_mathsat
-    mo.md("**MathSAT:** instalado nesta máquina; a opção *MathSAT (refutação)* foi acrescentada aos métodos." if mathsat_disponivel() else
-          "**MathSAT:** não foi encontrado nesta máquina, por isso a opção não aparece. Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.")
+    mo.md("**MathSAT:** executável encontrado nesta máquina; a opção *MathSAT (refutação)* foi acrescentada aos métodos." if mathsat_disponivel() else
+          "**MathSAT:** não foi encontrado nesta máquina, por isso a opção não aparece. Basta pôr o executável `mathsat` (de mathsat.fbk.eu) na PATH ou indicar o caminho na variável de ambiente `MATHSAT`.")
     return (INTERPOLANTES,)
 
 

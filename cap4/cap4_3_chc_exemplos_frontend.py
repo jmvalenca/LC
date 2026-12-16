@@ -269,7 +269,7 @@ def _():
     metC_ui = mo.ui.radio(options=_metodos, value="CHC (Spacer)", label="método")
     mo.vstack([
         exC_ui, metC_ui,
-        mo.md("" if mathsat_disponivel() else "_O MathSAT não foi encontrado nesta máquina, por isso a opção não aparece. Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`._"),
+        mo.md("" if mathsat_disponivel() else "_O MathSAT não foi encontrado nesta máquina, por isso a opção não aparece. Basta pôr o executável `mathsat` (de mathsat.fbk.eu) na PATH ou indicar o caminho na variável de ambiente `MATHSAT`._"),
     ])
     return exC_ui, metC_ui
 

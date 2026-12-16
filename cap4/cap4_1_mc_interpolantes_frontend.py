@@ -49,8 +49,8 @@ def _():
 @app.cell
 def _():
     INTERPOLANTES = interpolantes()     # inclui "MathSAT (refutação)" se a máquina tiver o MathSAT
-    mo.md("**MathSAT:** instalado nesta máquina; a opção *MathSAT (refutação)* foi acrescentada aos métodos." if mathsat_disponivel() else
-          "**MathSAT:** não foi encontrado nesta máquina, por isso a opção não aparece. Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.")
+    mo.md("**MathSAT:** executável encontrado nesta máquina; a opção *MathSAT (refutação)* foi acrescentada aos métodos." if mathsat_disponivel() else
+          "**MathSAT:** não foi encontrado nesta máquina, por isso a opção não aparece. Basta pôr o executável `mathsat` (de mathsat.fbk.eu) na PATH ou indicar o caminho na variável de ambiente `MATHSAT`.")
     return (INTERPOLANTES,)
 
 

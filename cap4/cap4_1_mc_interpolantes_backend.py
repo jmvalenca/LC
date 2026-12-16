@@ -9,12 +9,11 @@ __generated_with = "0.26.0"
 app = marimo.App(width="medium")
 
 with app.setup:
+    import os
+    import shutil
+    import subprocess
     import pytest
     import z3
-    try:                                # o PySMT (e, através dele, o MathSAT) é opcional
-        import pysmt.shortcuts as pysmt
-    except Exception:
-        pysmt = None
 
 
 @app.function
@@ -86,34 +85,72 @@ def itp_spacer(A, B, timeout=10_000):
 
 
 @app.function
+def executavel_mathsat():
+    """Caminho do executável `mathsat` nesta máquina, ou None se não existir.
+    Procura primeiro o ficheiro indicado na variável de ambiente MATHSAT e depois um `mathsat` na PATH.
+    Basta o executável distribuído em https://mathsat.fbk.eu: não é preciso o PySMT nem `pysmt-install`."""
+    caminho = os.environ.get("MATHSAT")
+    if caminho and os.path.isfile(caminho) and os.access(caminho, os.X_OK):
+        return caminho
+    return shutil.which("mathsat")
+
+
+@app.function
 def mathsat_disponivel():
-    """Esta máquina tem o MathSAT instalado e acessível através do PySMT?
-    (Instala-se com `pip install pysmt` seguido de `pysmt-install --msat`.)"""
-    if pysmt is None:
-        return False
+    """Esta máquina tem o executável do MathSAT?"""
+    return executavel_mathsat() is not None
+
+
+@app.function
+def pergunta_mathsat(A, B, timeout=20):
+    """Pede ao executável do MathSAT um interpolante de Craig de (A, B), num diálogo SMT-LIB 2.
+
+    O MathSAT estende a SMT-LIB com a opção `:produce-interpolants`, a anotação `:interpolation-group` em cada
+    `assert` e o comando `get-interpolant`, cujo argumento são os grupos que formam a parte A.
+    Devolve ("unsat", C) com o interpolante C como fórmula Z3, ("sat", None) se A ∧ B é satisfazível, ou
+    ("erro", mensagem) se o executável não existe ou não respondeu como esperado."""
+    exe = executavel_mathsat()
+    if exe is None:
+        return "erro", "o executável do MathSAT não foi encontrado (variável MATHSAT ou PATH)"
+    # as declarações (constantes, funções, sorts) são as que o próprio Z3 escreve para A e B
+    s = z3.Solver()
+    s.add(A, B)
+    decls = "\n".join(l for l in s.to_smt2().splitlines() if l.startswith("(declare-"))
+    guiao = "\n".join([
+        "(set-option :produce-interpolants true)",
+        decls,
+        f"(assert (! {A.sexpr()} :interpolation-group gA))",
+        f"(assert (! {B.sexpr()} :interpolation-group gB))",
+        "(check-sat)",
+        "(get-interpolant (gA))",
+        "(exit)", ""])
     try:
-        return "msat" in pysmt.get_env().factory.all_solvers()
-    except Exception:
-        return False
+        r = subprocess.run([exe, "-input=smt2"], input=guiao, capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return "erro", f"não foi possível correr o MathSAT: {e}"
+    saida = r.stdout.strip()
+    if saida.startswith("sat"):
+        return "sat", None
+    corpo = saida[len("unsat"):].strip() if saida.startswith("unsat") else ""
+    if not corpo or corpo.startswith("(error"):
+        return "erro", f"resposta inesperada do MathSAT: {(saida or r.stderr.strip())[:200]}"
+    try:                                # o interpolante vem como termo SMT-LIB: o Z3 lê-o com as mesmas declarações
+        fs = z3.parse_smt2_string(decls + f"\n(assert {corpo})")
+    except z3.Z3Exception as e:
+        return "erro", f"o Z3 não conseguiu ler o interpolante do MathSAT: {e}"
+    return "unsat", (fs[0] if len(fs) == 1 else z3.And(list(fs)))
 
 
 @app.function
 def itp_mathsat(A, B):
     """Interpolante de Craig calculado pelo MathSAT, que o extrai da prova por refutação de A ∧ B.
-    É a alternativa ao cálculo via CHC's de `itp_spacer`; só funciona se `mathsat_disponivel()`.
-
-    As fórmulas Z3 são convertidas para o PySMT (e o resultado de volta) pelo conversor do solver z3 do PySMT."""
-    if not mathsat_disponivel():
-        raise RuntimeError("o MathSAT não está instalado nesta máquina")
-    with pysmt.Solver(name="z3") as ponte:
-        conv = ponte.converter
-        try:
-            C = pysmt.binary_interpolant(conv.back(A), conv.back(B), solver_name="msat")
-        except Exception as e:
-            raise RuntimeError(f"o MathSAT não calculou o interpolante: {e}")
-        if C is None:
-            raise RuntimeError("A ∧ B é satisfazível: não existe interpolante")
-        return simplifica(conv.convert(C))
+    É a alternativa ao cálculo via CHC's de `itp_spacer`; só funciona se `mathsat_disponivel()`."""
+    r, C = pergunta_mathsat(A, B)
+    if r == "sat":
+        raise RuntimeError("A ∧ B é satisfazível: não existe interpolante")
+    if r != "unsat":
+        raise RuntimeError(C)
+    return simplifica(C)
 
 
 @app.function
@@ -318,10 +355,43 @@ class TestModelCheckingInterpolantes:
         sf = sistemas()["Exemplo A: contador com on/off (seguro)"]()
         assert model_check(sf, itp_forte, max_iter=4)[0] in ("safe", "unknown")
 
+    @staticmethod
+    def mathsat_simulado(pasta, resposta):
+        """Um executável que ignora o guião e responde `resposta`: testa o diálogo sem o MathSAT instalado."""
+        exe = pasta / "mathsat-simulado"
+        exe.write_text("#!/bin/sh\ncat > /dev/null\ncat <<'FIM'\n" + resposta + "\nFIM\n")
+        exe.chmod(0o755)
+        return str(exe)
+
+    def test_deteta_o_executavel(self, monkeypatch, tmp_path):
+        if os.name != "posix":
+            pytest.skip("o executável simulado é um script de shell")
+        exe = self.mathsat_simulado(tmp_path, "unsat")
+        monkeypatch.setenv("MATHSAT", exe)
+        assert executavel_mathsat() == exe and mathsat_disponivel()
+        monkeypatch.setenv("MATHSAT", str(tmp_path / "nao-existe"))
+        monkeypatch.setenv("PATH", str(tmp_path))
+        assert executavel_mathsat() is None and not mathsat_disponivel()
+        assert pergunta_mathsat(z3.Int("x") > 0, z3.Int("x") < 0)[0] == "erro"
+
+    def test_dialogo_com_executavel_simulado(self, monkeypatch, tmp_path):
+        if os.name != "posix":
+            pytest.skip("o executável simulado é um script de shell")
+        x, y, z = z3.Ints("x y z")
+        A, B = z3.And(x > 0, y == x + 1), z3.And(y < 0, z == y)
+        monkeypatch.setenv("MATHSAT", self.mathsat_simulado(tmp_path, "unsat\n(let ((.def_1 (<= y 1))) (not .def_1))"))
+        r, C = pergunta_mathsat(A, B)
+        s = z3.Solver()
+        s.add(C != (y > 1))                            # o interpolante lido é ¬(y ≤ 1)
+        assert r == "unsat" and s.check() == z3.unsat
+        monkeypatch.setenv("MATHSAT", self.mathsat_simulado(tmp_path, "sat"))
+        assert pergunta_mathsat(A, B) == ("sat", None)
+        monkeypatch.setenv("MATHSAT", self.mathsat_simulado(tmp_path, '(error "opção desconhecida")'))
+        assert pergunta_mathsat(A, B)[0] == "erro"
+
     def test_mathsat(self):
         x, y, z = z3.Ints("x y z")
         A, B = z3.And(x > 0, y == x + 1), z3.And(y < 0, z == y)
-        assert mathsat_disponivel() in (True, False)
         if not mathsat_disponivel():
             with pytest.raises(RuntimeError):          # sem MathSAT a opção recusa-se, não devolve lixo
                 itp_mathsat(A, B)
